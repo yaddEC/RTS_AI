@@ -14,6 +14,7 @@ public class CameraController : MonoBehaviour
     private Camera _camera = null;
 
 
+    [SerializeField] private bool _disableCameraMovement = false;
     private void Start()
     {
         _initialPosition = transform.position;
@@ -50,6 +51,13 @@ public class CameraController : MonoBehaviour
 
     private void Update()
     {
+#if UNITY_EDITOR
+
+        if(_disableCameraMovement)
+        {
+            return;
+        }
+#endif
         UpdateZoom();
         UpdatePan();
     }

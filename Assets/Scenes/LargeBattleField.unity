@@ -1094,6 +1094,7 @@ MonoBehaviour:
   _panLimit: {x: 30, y: 100}
   _scrollSpeed: 1000
   _scrollLimit: {x: 50, y: 100}
+  _disableCameraMovement: 1
 --- !u!1 &1072350725
 GameObject:
   m_ObjectHideFlags: 0
@@ -1987,7 +1988,7 @@ PrefabInstance:
     - target: {fileID: 3124353299293301191, guid: 32676265f95fdeb40833df7b0b170998,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 417
+      value: 410.1
       objectReference: {fileID: 0}
     - target: {fileID: 3124353299293301191, guid: 32676265f95fdeb40833df7b0b170998,
         type: 3}
@@ -1997,7 +1998,7 @@ PrefabInstance:
     - target: {fileID: 3124353299293301191, guid: 32676265f95fdeb40833df7b0b170998,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 100
+      value: 91.5
       objectReference: {fileID: 0}
     - target: {fileID: 3124353299293301191, guid: 32676265f95fdeb40833df7b0b170998,
         type: 3}
