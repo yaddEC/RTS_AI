@@ -53,6 +53,8 @@ public class FogOfWarManager : MonoBehaviour
             if (unit.Visibility == null) { continue; }
 
             unit.Visibility.SetVisible(true);
+
+
 		}
 
 		foreach (Unit unit in GameServices.GetControllerByTeam(Team.GetOpponent()).UnitList)
@@ -62,7 +64,7 @@ public class FogOfWarManager : MonoBehaviour
 			if (FOWSystem.IsVisible(1 << (int)Team, unit.Visibility.Position))
 			{
 				unit.Visibility.SetVisible(true);
-			}
+            }
 			else
 			{
                 unit.Visibility.SetVisible(false);
@@ -108,7 +110,7 @@ public class FogOfWarManager : MonoBehaviour
 			if (FOWSystem.IsVisible(1 << (int)Team, factory.Visibility.Position))
 			{
 				factory.Visibility.SetVisibleUI(true);
-			}
+            }
 			else
 			{
                 factory.Visibility.SetVisibleUI(false);

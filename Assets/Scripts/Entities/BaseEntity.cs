@@ -29,8 +29,10 @@ public abstract class BaseEntity : MonoBehaviour, ISelectable, IDamageable, IRep
     protected UnityEngine.UI.Image MinimapImage;
 
     public Action OnDeadEvent;
+    public Action OnDiscoveredEvent;
     public bool IsSelected { get; protected set; }
     public bool IsAlive { get; protected set; }
+    public bool IsDiscovered { get; protected set; } = false;
     virtual public void Init(ETeam _team)
     {
         if (IsInitialized)

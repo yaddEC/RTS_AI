@@ -24,6 +24,8 @@ public class TargetBuilding : MonoBehaviour
     ETeam CapturingTeam = ETeam.Neutral;
     public ETeam GetTeam() { return OwningTeam; }
 
+    public bool IsDiscovered { get; protected set; } = false;
+
     private EntityVisibility _Visibility;
     public EntityVisibility Visibility
     {
@@ -95,6 +97,13 @@ public class TargetBuilding : MonoBehaviour
                 ResetCapture();
         }
     }
+
+    public void Discover()
+    {
+        CurrentStateManager.NewTowerDiscovered();
+        IsDiscovered = true;
+    }
+
     public void StopCapture(Unit unit)
     {
         if (unit == null)

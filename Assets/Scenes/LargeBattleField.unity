@@ -1090,11 +1090,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _borderSize: 1
-  _panSpeed: 10
-  _panLimit: {x: 30, y: 100}
+  _panSpeed: 100
+  _panLimit: {x: 320, y: 350}
   _scrollSpeed: 1000
   _scrollLimit: {x: 50, y: 100}
-  _disableCameraMovement: 1
+  _disableCameraMovement: 0
+--- !u!1 &1006283299 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1893095671775506, guid: 571cee9f48b70384b98df7e222d6fee6,
+    type: 3}
+  m_PrefabInstance: {fileID: 1975531623}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1006283303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006283299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac32e9db5c8e12242bda591f31c3d4d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  FOWSystem: {fileID: 1466590748}
+  ExistingTower: 0
 --- !u!1 &1072350725
 GameObject:
   m_ObjectHideFlags: 0
@@ -1494,6 +1514,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &1466590748 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7323399335524938800, guid: 2ab01d8ebdd0d0048a9d597426a3a800,
+    type: 3}
+  m_PrefabInstance: {fileID: 7323399335918567124}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b275e88ffb677b0419dc57506855bd51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1508647155 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3297987964377513171, guid: 6274f44d969a12f4f9c683eb6eef2d05,
@@ -2504,7 +2536,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1893095671775506, guid: 571cee9f48b70384b98df7e222d6fee6,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1006283303}
   m_SourcePrefab: {fileID: 100100000, guid: 571cee9f48b70384b98df7e222d6fee6, type: 3}
 --- !u!1001 &2007714575
 PrefabInstance:

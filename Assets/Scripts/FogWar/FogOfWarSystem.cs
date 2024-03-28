@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class FogOfWarSystem : MonoBehaviour
 {
@@ -12,7 +13,9 @@ public class FogOfWarSystem : MonoBehaviour
     [SerializeField]
     protected Transform FogQuadParent;
 
+    [SerializeField]
     private Grid VisibilityGrid;
+    [SerializeField]
     private Grid PreviousVisibilityGrid;
     private Vector2 TextureScale;
 

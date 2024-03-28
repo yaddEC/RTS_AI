@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UIElements;
 
@@ -12,6 +13,10 @@ public class Unit : BaseEntity
     BaseEntity EntityTarget = null;
     TargetBuilding CaptureTarget = null;
     NavMeshAgent NavMeshAgent;
+
+    public List<UtilityBehavior> behaviors;
+    public UtilityBehavior currentBehavior;
+    
 
     public UnitDataScriptable GetUnitData { get { return UnitData; } }
     public int Cost { get { return UnitData.Cost; } }
