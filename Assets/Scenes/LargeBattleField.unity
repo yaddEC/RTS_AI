@@ -1095,11 +1095,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _borderSize: 1
-  _panSpeed: 100
+  _panSpeed: 20
   _panLimit: {x: 320, y: 350}
   _scrollSpeed: 1000
   _scrollLimit: {x: 50, y: 100}
   _disableCameraMovement: 0
+--- !u!114 &1000121210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000121203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97c21a271260e3843a917f05942127f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1006283299 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1893095671775506, guid: 571cee9f48b70384b98df7e222d6fee6,
@@ -1120,9 +1132,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FOWSystem: {fileID: 1466590748}
   ExistingTower: 0
-  visibleUnit: []
-  visibleFactory: []
-  visibleTower: []
+  aiUnitTotalCount: 0
+  aiLightUnitCount: 0
+  aiHeavyUnitCount: 0
+  estimated_playerUnitTotalCount: 0
+  estimated_playerLightUnitCount: 0
+  estimated_playerHeavyUnitCount: 0
+  estimated_playerTotalDPS: 0
+  estimated_playerControlledTowerCount: 0
+  visiblePlayerUnit: []
+  visiblePlayerFactory: []
+  visiblePlayerTower: []
+  aiUnit: []
+  aiFactory: []
+  aiPlayerTower: []
 --- !u!1 &1072350725
 GameObject:
   m_ObjectHideFlags: 0
@@ -2088,6 +2111,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1000121209}
+    - targetCorrespondingSourceObject: {fileID: 3124353299293301192, guid: 32676265f95fdeb40833df7b0b170998,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1000121210}
   m_SourcePrefab: {fileID: 100100000, guid: 32676265f95fdeb40833df7b0b170998, type: 3}
 --- !u!1 &1776657141
 GameObject:

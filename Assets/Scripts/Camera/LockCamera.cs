@@ -5,7 +5,6 @@ using UnityEngine;
 [RequireComponent(typeof(CameraController))]
 public class LockCamera : MonoBehaviour
 {
-    //public CameraController cameraControllerScript;
     CameraController cameraControllerScript;
     private bool WasEnabled = false;
     private bool IsEnabled = false;
