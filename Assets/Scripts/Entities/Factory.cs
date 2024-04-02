@@ -58,6 +58,7 @@ public sealed class Factory : BaseEntity
         }
         HP = FactoryData.MaxHP;
         OnDeadEvent += Factory_OnDead;
+        OnDiscoveredEvent += Factory_OnDiscovered;
 
         UnitPrefabs = new GameObject[FactoryData.AvailableUnits.Length];
         FactoryPrefabs = new GameObject[FactoryData.AvailableFactories.Length];
@@ -134,6 +135,11 @@ public sealed class Factory : BaseEntity
 
         GameServices.GetGameState().DecreaseTeamScore(Team);
         Destroy(gameObject);
+    }
+
+    void Factory_OnDiscovered()
+    {
+        IsDiscovered = true;
     }
     #region IRepairable
     override public bool NeedsRepairing()

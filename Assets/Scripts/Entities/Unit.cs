@@ -30,6 +30,7 @@ public class Unit : BaseEntity
 
         HP = UnitData.MaxHP;
         OnDeadEvent += Unit_OnDead;
+        OnDiscoveredEvent += Unit_OnDiscovered;
     }
     void Unit_OnDead()
     {
@@ -44,6 +45,20 @@ public class Unit : BaseEntity
 
         Destroy(gameObject);
     }
+    void Unit_OnDiscovered()
+    {
+        IsDiscovered = true;
+        if (UnitData.MaxHP <= 100)
+            CurrentStateManager.NewLUDiscovered(Team);
+        else
+            CurrentStateManager.NewHUDiscovered(Team);
+
+        CurrentStateManager.addPlayerDPS(UnitData.DPS,Team);
+   
+
+
+    }
+
     #region MonoBehaviour methods
     override protected void Awake()
     {

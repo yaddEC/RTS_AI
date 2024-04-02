@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Net;
 using UnityEngine;
 
 public class CurrentStateManager : MonoBehaviour
@@ -10,33 +11,47 @@ public class CurrentStateManager : MonoBehaviour
     float GameDuration;
     public int ExistingTower;
     int AvailableTower;
-    float BaseHP;
 
+    [SerializeField]
     int aiUnitTotalCount;
+    [SerializeField]
     int aiLightUnitCount;
+    [SerializeField]
     int aiHeavyUnitCount;
 
+    [SerializeField]
     int estimated_playerUnitTotalCount;
+    [SerializeField]
     int estimated_playerLightUnitCount;
+    [SerializeField]
     int estimated_playerHeavyUnitCount;
 
     float aiTotalDPS;
+    [SerializeField]
     float estimated_playerTotalDPS;
 
     int aiBuildingCount;
     int playerBuildingCount;
 
     int aiControlledTowerCount;
+    [SerializeField]
     int estimated_playerControlledTowerCount;
 
     int controlPoints;
 
     [SerializeField]
-    List<Unit> visibleUnit;
+    List<Unit> visiblePlayerUnit;
     [SerializeField]
-    List<Factory> visibleFactory;
+    List<Factory> visiblePlayerFactory;
     [SerializeField]
-    List<TargetBuilding> visibleTower;
+    List<TargetBuilding> visiblePlayerTower;
+
+    [SerializeField]
+    List<Unit> aiUnit;
+    [SerializeField]
+    List<Factory> aiFactory;
+    [SerializeField]
+    List<TargetBuilding> aiPlayerTower;
 
     public static CurrentStateManager Instance { get; private set; }
 
@@ -44,11 +59,20 @@ public class CurrentStateManager : MonoBehaviour
     {
         if (Instance == null)
         {
-            visibleUnit = new List<Unit>();
-            visibleFactory = new List<Factory>();
-            visibleTower = new List<TargetBuilding>();
+            visiblePlayerUnit = new List<Unit>();
+            visiblePlayerFactory = new List<Factory>();
+            visiblePlayerTower = new List<TargetBuilding>();
             Instance = this;
-            DontDestroyOnLoad(gameObject); // Optionnel, si vous souhaitez conserver l'instance entre les scènes
+            estimated_playerTotalDPS = 0;
+            estimated_playerLightUnitCount = 0;
+            estimated_playerHeavyUnitCount = 0;
+            estimated_playerControlledTowerCount = 0;
+            estimated_playerUnitTotalCount = 0;
+            aiUnitTotalCount = 0;
+            aiLightUnitCount = 0;
+            aiHeavyUnitCount = 0;
+
+            DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -72,25 +96,100 @@ public class CurrentStateManager : MonoBehaviour
     public static void NewTowerDiscovered()
     {
         Instance.ExistingTower++;
-        Debug.Log(Instance.ExistingTower);
     }
 
+    public static void NewLUDiscovered(ETeam team)
+    {
+        switch (team)
+        {
+            case ETeam.Red:
+                Instance.estimated_playerUnitTotalCount += 1;
+                Instance.estimated_playerLightUnitCount += 1;
+                break;
+
+            case ETeam.Blue:
+                Instance.aiUnitTotalCount += 1;
+                Instance.aiLightUnitCount += 1;
+                break;
+
+        }
+
+    }
+
+    public static void NewHUDiscovered(ETeam team)
+    {
+        switch (team)
+        {
+            case ETeam.Red:
+                Instance.estimated_playerUnitTotalCount += 1;
+                Instance.estimated_playerLightUnitCount += 1;
+                break;
+
+            case ETeam.Blue:
+                Instance.aiUnitTotalCount += 1;
+                Instance.aiHeavyUnitCount += 1;
+                break;
+
+        }
+
+    }
+
+    public static void addPlayerDPS(int DPS, ETeam team)
+    {
+        switch(team)
+        {
+            case ETeam.Red:
+                 Instance.aiTotalDPS += DPS;
+            break;
+            
+            case ETeam.Blue:
+                Instance.estimated_playerTotalDPS += DPS;
+            break;
+
+        }
+
+    }
     private void UpdateUnitVisibility()
     {
+        List<Unit> allUnits = GameServices.GetControllerByTeam(ETeam.Blue).UnitList;
+        allUnits.AddRange(GameServices.GetControllerByTeam(ETeam.Red).UnitList);
 
-
-        foreach (Unit unit in GameServices.GetControllerByTeam(ETeam.Red).UnitList)
+        foreach (Unit unit in allUnits)
         {
 
             if (FOWSystem.IsVisible(1 << (int)ETeam.Red, unit.Visibility.Position))
             {
-                visibleUnit.Add(unit);
+                switch (unit.GetTeam())
+                {
+                    case ETeam.Red:
+                        if(!aiUnit.Contains(unit))
+                            aiUnit.Add(unit);
+                        break;
+
+                    case ETeam.Blue:
+                        if (!visiblePlayerUnit.Contains(unit))
+                            visiblePlayerUnit.Add(unit);
+                        break;
+
+                }
+
                 if (!unit.IsDiscovered )
                     unit.OnDiscoveredEvent?.Invoke();
             }
             else
             {
-               visibleUnit.Remove(unit);
+                switch (unit.GetTeam())
+                {
+                    case ETeam.Red:
+                        aiUnit.Remove(unit);
+                        break;
+
+                    case ETeam.Blue:
+                        visiblePlayerUnit.Remove(unit);
+                        break;
+
+                }
+
                 //todo
             }
         }
@@ -98,6 +197,7 @@ public class CurrentStateManager : MonoBehaviour
 
     private void UpdateBuildingVisibility()
     {
+
         foreach (TargetBuilding building in GameServices.GetTargetBuildings())
         {
 
@@ -107,7 +207,7 @@ public class CurrentStateManager : MonoBehaviour
                 if (!building.IsDiscovered )
                 {
                     building.Discover();
-                    visibleTower.Add(building);
+                    visiblePlayerTower.Add(building);
                 }
             }
             else
@@ -119,15 +219,28 @@ public class CurrentStateManager : MonoBehaviour
 
     private void UpdateFactoriesVisibility()
     {
+        List<Factory> allFactories = GameServices.GetControllerByTeam(ETeam.Blue).GetFactoryList;
+        allFactories.AddRange(GameServices.GetControllerByTeam(ETeam.Red).GetFactoryList);
 
-        foreach (Factory factory in GameServices.GetControllerByTeam(ETeam.Red).GetFactoryList)
+        foreach (Factory factory in allFactories)
         {
             if (FOWSystem.IsVisible(1 << (int)ETeam.Red, factory.Visibility.Position))
             {
                 
                 if (!factory.IsDiscovered)
                 {
-                    visibleFactory.Add(factory);
+                    switch (factory.GetTeam())
+                    {
+                        case ETeam.Red:
+                            aiFactory.Add(factory);
+                            break;
+
+                        case ETeam.Blue:
+                            visiblePlayerFactory.Add(factory);
+                            break;
+
+                    }
+
                     factory.OnDiscoveredEvent?.Invoke();
                 }
             }
