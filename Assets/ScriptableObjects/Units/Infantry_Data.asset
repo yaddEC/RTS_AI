@@ -17,6 +17,8 @@ MonoBehaviour:
   Cost: 1
   BuildDuration: 1
   MaxHP: 50
+  Radius: 100
+  Influence: 1
   DPS: 10
   AttackFrequency: 0.5
   AttackDistanceMax: 10
@@ -25,7 +27,7 @@ MonoBehaviour:
   RPS: 10
   RepairFrequency: 1
   RepairDistanceMax: 10
-  Speed: 10
+  Speed: 1000
   AngularSpeed: 300
   Acceleration: 20
   IsFlying: 0
