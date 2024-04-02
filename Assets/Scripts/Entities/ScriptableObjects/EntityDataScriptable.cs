@@ -10,4 +10,13 @@ public class EntityDataScriptable : ScriptableObject
 
     [Header("Health Points")]
     public int MaxHP = 100;
+
+    [Header("Influence Data")]
+    public int Radius = 100;
+    public float Influence = 1f;
+
+    public float GetInfluence(int locationDist)
+    {
+        return Influence - Influence / Radius * locationDist;
+    }
 }

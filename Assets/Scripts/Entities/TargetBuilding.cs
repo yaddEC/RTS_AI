@@ -13,6 +13,13 @@ public class TargetBuilding : MonoBehaviour
     [SerializeField]
     Material RedTeamMaterial = null;
 
+    [Header("Influence")]
+    [SerializeField]
+    int Radius = 3;
+    [SerializeField]
+    float Influence = 1;
+
+
     Material NeutralMaterial = null;
     MeshRenderer BuildingMeshRenderer = null;
     Image GaugeImage;
@@ -39,6 +46,11 @@ public class TargetBuilding : MonoBehaviour
         }
     }
 
+    public int GetRadius { get { return Radius; } }
+    public float GetInfluence(int locationDist)
+    {
+        return Influence - Influence / Radius * locationDist;
+    }
 
     #region MonoBehaviour methods
     void Start()
