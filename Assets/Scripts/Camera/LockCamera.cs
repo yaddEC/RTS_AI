@@ -2,17 +2,20 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(CameraController))]
 public class LockCamera : MonoBehaviour
 {
-    public CameraController cameraControllerScript;
+    //public CameraController cameraControllerScript;
+    CameraController cameraControllerScript;
     private bool WasEnabled = false;
     private bool IsEnabled = false;
     void Start()
     {
+        cameraControllerScript = GetComponent<CameraController>();
         cameraControllerScript.enabled = false;
     }
 
-    // Update is called once per frame
+
     void Update()
     {
         if(Input.GetKeyDown(KeyCode.LeftControl) && !WasEnabled)

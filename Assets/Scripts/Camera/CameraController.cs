@@ -42,6 +42,9 @@ public class CameraController : MonoBehaviour
             position.x -= _panSpeed * Time.deltaTime;
 
 
+        if (position == transform.position)
+            return;
+
         position.x = Mathf.Clamp(position.x, -_panLimit.x + _initialPosition.x, _panLimit.x + _initialPosition.x);
         position.z = Mathf.Clamp(position.z, -_panLimit.y + _initialPosition.z, _panLimit.y + _initialPosition.z);
 
@@ -51,12 +54,10 @@ public class CameraController : MonoBehaviour
 
     private void Update()
     {
-        //if (Input.GetKeyDown(KeyCode.LeftControl))
-            //_disableCameraMovement = !_disableCameraMovement;
-#if UNITY_EDITOR
 
-        if (_disableCameraMovement)
+        if (_disableCameraMovement && !this.enabled)
         {
+#if UNITY_EDITOR
             return;
         }
 #endif

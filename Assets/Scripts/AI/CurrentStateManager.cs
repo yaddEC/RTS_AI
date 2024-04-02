@@ -98,6 +98,8 @@ public class CurrentStateManager : MonoBehaviour
 
     private void UpdateBuildingVisibility()
     {
+
+
         foreach (TargetBuilding building in GameServices.GetTargetBuildings())
         {
 
@@ -106,8 +108,8 @@ public class CurrentStateManager : MonoBehaviour
                 
                 if (!building.IsDiscovered )
                 {
-                    building.Discover();
-                    visibleTower.Add(building);
+                   building.Discover();
+                   visibleTower.Add(building);
                 }
             }
             else
