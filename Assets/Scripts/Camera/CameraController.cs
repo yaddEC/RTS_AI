@@ -21,47 +21,60 @@ public class CameraController : MonoBehaviour
         _camera = GetComponent<Camera>();
     }
 
+    private void Update()
+    {
+        if (_disableCameraMovement)
+        {
+#if UNITY_EDITOR
+            return;
+#endif
+        }
+        UpdateZoom();
+        UpdatePan();
+    }
+
     private void UpdateZoom()
     {
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         scroll = scroll * _scrollSpeed * Time.deltaTime;
-        _camera.orthographicSize += scroll;
+        _camera.orthographicSize -= scroll;
         _camera.orthographicSize = Mathf.Clamp(_camera.orthographicSize, _scrollLimit.x, _scrollLimit.y);
     }
 
     private void UpdatePan()
     {
         Vector3 position = transform.position;
+
+     
         if (Input.mousePosition.y >= Screen.height - _borderSize)
+        {
             position.z += _panSpeed * Time.deltaTime;
+        }
         if (Input.mousePosition.y <= _borderSize)
+        {
             position.z -= _panSpeed * Time.deltaTime;
+        }
         if (Input.mousePosition.x >= Screen.width - _borderSize)
+        {
             position.x += _panSpeed * Time.deltaTime;
+        }
         if (Input.mousePosition.x <= _borderSize)
+        {
             position.x -= _panSpeed * Time.deltaTime;
+        }
+
+
+        if (position == transform.position)
+        {
+            return;
+        }
 
 
         position.x = Mathf.Clamp(position.x, -_panLimit.x + _initialPosition.x, _panLimit.x + _initialPosition.x);
         position.z = Mathf.Clamp(position.z, -_panLimit.y + _initialPosition.z, _panLimit.y + _initialPosition.z);
 
+
         transform.position = position;
-    }
-
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.LeftControl))
-            _disableCameraMovement = !_disableCameraMovement;
-#if UNITY_EDITOR
-
-        if (_disableCameraMovement)
-        {
-            return;
-        }
-#endif
-        UpdateZoom();
-        UpdatePan();
     }
 }
 
