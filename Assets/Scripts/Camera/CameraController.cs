@@ -51,8 +51,8 @@ public class CameraController : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.LeftControl))
-            _disableCameraMovement = !_disableCameraMovement;
+        //if (Input.GetKeyDown(KeyCode.LeftControl))
+            //_disableCameraMovement = !_disableCameraMovement;
 #if UNITY_EDITOR
 
         if (_disableCameraMovement)
