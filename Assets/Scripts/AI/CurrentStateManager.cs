@@ -31,12 +31,22 @@ public class CurrentStateManager : MonoBehaviour
 
     int controlPoints;
 
+    [SerializeField]
+    List<Unit> visibleUnit;
+    [SerializeField]
+    List<Factory> visibleFactory;
+    [SerializeField]
+    List<TargetBuilding> visibleTower;
+
     public static CurrentStateManager Instance { get; private set; }
 
     void Awake()
     {
         if (Instance == null)
         {
+            visibleUnit = new List<Unit>();
+            visibleFactory = new List<Factory>();
+            visibleTower = new List<TargetBuilding>();
             Instance = this;
             DontDestroyOnLoad(gameObject); // Optionnel, si vous souhaitez conserver l'instance entre les scènes
         }
@@ -74,12 +84,13 @@ public class CurrentStateManager : MonoBehaviour
 
             if (FOWSystem.IsVisible(1 << (int)ETeam.Red, unit.Visibility.Position))
             {
-               
+                visibleUnit.Add(unit);
                 if (!unit.IsDiscovered )
                     unit.OnDiscoveredEvent?.Invoke();
             }
             else
             {
+               visibleUnit.Remove(unit);
                 //todo
             }
         }
@@ -94,7 +105,10 @@ public class CurrentStateManager : MonoBehaviour
             {
                 
                 if (!building.IsDiscovered )
+                {
                     building.Discover();
+                    visibleTower.Add(building);
+                }
             }
             else
             {
@@ -105,10 +119,6 @@ public class CurrentStateManager : MonoBehaviour
 
     private void UpdateFactoriesVisibility()
     {
-        foreach (Factory factory in GameServices.GetControllerByTeam(ETeam.Red).GetFactoryList)
-        {
-            factory.Visibility?.SetVisible(true);
-        }
 
         foreach (Factory factory in GameServices.GetControllerByTeam(ETeam.Red).GetFactoryList)
         {
@@ -116,7 +126,10 @@ public class CurrentStateManager : MonoBehaviour
             {
                 
                 if (!factory.IsDiscovered)
+                {
+                    visibleFactory.Add(factory);
                     factory.OnDiscoveredEvent?.Invoke();
+                }
             }
             else
             {
