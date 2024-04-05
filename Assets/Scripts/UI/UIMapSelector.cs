@@ -9,23 +9,20 @@ public class UIMapSelector : MonoBehaviour
 {
     private int UILayer;
     private RectTransform _transform;
-    private RawImage _selector;
-    private Vector3 _startPosition;
-    private Vector3 _offset;
+    public Image _selector;
+
 
 
     private void Awake()
     {
         UILayer = LayerMask.NameToLayer("UI");
-        _transform = GetComponent<RectTransform>();
-        _selector = GetComponent<RawImage>();
-        _offset = new Vector3(300, 300);
+        _transform = _selector.GetComponent<RectTransform>();
     }
 
     private void Update()
     {
 
-        //print(IsPointerOvelUIElement() ? "Over MinimapRender" : "Not over MinimapRender");
+        print(IsPointerOvelUIElement() ? "Over MinimapRender" : "Not over MinimapRender");
 
     }
 
