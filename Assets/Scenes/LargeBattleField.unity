@@ -1131,21 +1131,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FOWSystem: {fileID: 1466590748}
+  GameDuration: 0
   ExistingTower: 0
+  AvailableTowers: []
   aiUnitTotalCount: 0
   aiLightUnitCount: 0
   aiHeavyUnitCount: 0
   estimated_playerUnitTotalCount: 0
   estimated_playerLightUnitCount: 0
   estimated_playerHeavyUnitCount: 0
+  aiTotalDPS: 0
   estimated_playerTotalDPS: 0
   estimated_playerControlledTowerCount: 0
-  visiblePlayerUnit: []
-  visiblePlayerFactory: []
+  controlPoints: 0
   visiblePlayerTower: []
-  aiUnit: []
-  aiFactory: []
-  aiPlayerTower: []
+  aiTower: []
 --- !u!1 &1072350725
 GameObject:
   m_ObjectHideFlags: 0
