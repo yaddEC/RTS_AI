@@ -7,6 +7,8 @@ using UnityEngine;
 
 public sealed class AIController : UnitController
 {
+    int ScoutingNeeds = 0;
+    UtilityBehavior scoutingNeedSetter;
     #region MonoBehaviour methods
 
     protected override void Awake()
@@ -22,6 +24,20 @@ public sealed class AIController : UnitController
     protected override void Update()
     {
         base.Update();
+    }
+
+    void ScoutingNeedCalculator()
+    {
+        int sneed= 0;
+
+        if (CurrentStateManager.isEarlyGame())
+            sneed = 3;
+        else if (CurrentStateManager.isMidGame())
+            sneed = 2;
+        else if (CurrentStateManager.isLateGame())
+            sneed = 1;
+
+
     }
 
     #endregion

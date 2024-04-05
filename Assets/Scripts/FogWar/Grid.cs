@@ -1,5 +1,6 @@
 using System;
 
+[Serializable]
 public class Grid
 {
 	public int Width;

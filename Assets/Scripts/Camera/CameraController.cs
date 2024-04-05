@@ -1,3 +1,4 @@
+using UnityEngine.UI;
 using UnityEngine;
 
 [RequireComponent(typeof(Camera))]
@@ -12,6 +13,7 @@ public class CameraController : MonoBehaviour
 
     private Vector3 _initialPosition = Vector3.zero;
     private Camera _camera = null;
+
 
 
     [SerializeField] private bool _disableCameraMovement = false;
