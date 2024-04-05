@@ -17,6 +17,8 @@ MonoBehaviour:
   Cost: 10
   BuildDuration: 20
   MaxHP: 5000
+  Radius: 5
+  Influence: 3
   NbSpawnSlots: 10
   SpawnRadius: 12
   RadiusOffset: 4

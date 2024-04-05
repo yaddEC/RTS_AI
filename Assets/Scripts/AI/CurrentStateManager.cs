@@ -13,7 +13,7 @@ public class CurrentStateManager : MonoBehaviour
 
     public int ExistingTower;
     [SerializeField]
-    List<TargetBuilding> AvailableTowers;
+    public List<TargetBuilding> AvailableTowers;
 
     [SerializeField]
     int aiUnitTotalCount;
@@ -40,19 +40,39 @@ public class CurrentStateManager : MonoBehaviour
     int controlPoints;
 
     
-    List<Unit> visiblePlayerUnit;
-    List<Factory> visiblePlayerFactory;
+    public List<Unit> visiblePlayerUnit;
+    public List<Factory> visiblePlayerFactory;
     [SerializeField]
-    List<TargetBuilding> visiblePlayerTower;
+    public List<TargetBuilding> visiblePlayerTower;
 
   
-    List<Unit> aiUnit;
-    List<Factory> aiFactory;
+    public List<Unit> aiUnit;
+    public List<Factory> aiFactory;
     [SerializeField]
-    List<TargetBuilding> aiTower;
+    public List<TargetBuilding> aiTower;
 
     public static CurrentStateManager Instance { get; private set; }
 
+    public List<Unit> AllUnits
+    {
+        get
+        {
+            List<Unit> result = new List<Unit>(GameServices.GetControllerByTeam(ETeam.Blue).UnitList);
+            result.AddRange(GameServices.GetControllerByTeam(ETeam.Red).UnitList);
+            return result;
+        }
+    }
+
+    public List<Factory> AllFactories
+    {
+        get
+        {
+            List<Factory> result = new List<Factory>(GameServices.GetControllerByTeam(ETeam.Blue).GetFactoryList);
+            result.AddRange(GameServices.GetControllerByTeam(ETeam.Red).GetFactoryList);
+            return result;
+        }
+    }
+    public FogOfWarSystem GetFogOfWarSystem { get { return FOWSystem; } }
     void Awake()
     {
         if (Instance == null)

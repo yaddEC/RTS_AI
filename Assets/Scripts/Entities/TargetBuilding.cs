@@ -47,10 +47,7 @@ public class TargetBuilding : MonoBehaviour
     }
 
     public int GetRadius { get { return Radius; } }
-    public float GetInfluence(int locationDist)
-    {
-        return Influence - Influence / Radius * locationDist;
-    }
+    public float GetInfluence { get { return Influence; } }
 
     #region MonoBehaviour methods
     void Start()
