@@ -40,38 +40,23 @@ public class CurrentStateManager : MonoBehaviour
     int controlPoints;
 
     
-    public List<Unit> visiblePlayerUnit;
-    public List<Factory> visiblePlayerFactory;
+    List<Unit> visiblePlayerUnit;
+    List<Factory> visiblePlayerFactory;
     [SerializeField]
-    public List<TargetBuilding> visiblePlayerTower;
+    List<TargetBuilding> visiblePlayerTower;
 
   
-    public List<Unit> aiUnit;
-    public List<Factory> aiFactory;
+    List<Unit> aiUnit;
+    List<Factory> aiFactory;
     [SerializeField]
-    public List<TargetBuilding> aiTower;
+    List<TargetBuilding> aiTower;
 
     public static CurrentStateManager Instance { get; private set; }
 
-    public List<Unit> AllUnits
-    {
-        get
-        {
-            List<Unit> result = new List<Unit>(GameServices.GetControllerByTeam(ETeam.Blue).UnitList);
-            result.AddRange(GameServices.GetControllerByTeam(ETeam.Red).UnitList);
-            return result;
-        }
-    }
-
-    public List<Factory> AllFactories
-    {
-        get
-        {
-            List<Factory> result = new List<Factory>(GameServices.GetControllerByTeam(ETeam.Blue).GetFactoryList);
-            result.AddRange(GameServices.GetControllerByTeam(ETeam.Red).GetFactoryList);
-            return result;
-        }
-    }
+    public List<Unit> PlayerUnits { get { return visiblePlayerUnit; } }
+    public List<Unit> AIUnits { get { return aiUnit; } }
+    public List<Factory> PlayerFactories { get { return visiblePlayerFactory; } }
+    public List<Factory> AIFactories { get { return aiFactory; } }
     public FogOfWarSystem GetFogOfWarSystem { get { return FOWSystem; } }
     void Awake()
     {
@@ -190,22 +175,15 @@ public class CurrentStateManager : MonoBehaviour
 
             if (FOWSystem.IsVisible(1 << (int)ETeam.Red, unit.Visibility.Position))
             {
-
-                if (unit.GetTeam() == ETeam.Blue)
-                    if (!visiblePlayerUnit.Contains(unit))
-                        visiblePlayerUnit.Add(unit);
-
-
                 if (!unit.IsDiscovered)
+                {
+                    visiblePlayerUnit.Add(unit);
                     unit.OnDiscoveredEvent?.Invoke();
+                }
             }
             else
             {
-                if (unit.GetTeam() == ETeam.Blue)
-                    visiblePlayerUnit.Remove(unit);
-
-
-
+                visiblePlayerUnit.Remove(unit);
             }
         }
         foreach (Unit unit in GameServices.GetControllerByTeam(ETeam.Red).UnitList)
@@ -213,22 +191,15 @@ public class CurrentStateManager : MonoBehaviour
 
             if (FOWSystem.IsVisible(1 << (int)ETeam.Red, unit.Visibility.Position))
             {
-
-                if (unit.GetTeam() == ETeam.Red)
-                    if (!visiblePlayerUnit.Contains(unit))
-                        aiUnit.Add(unit);
-
-
                 if (!unit.IsDiscovered)
+                {
+                    aiUnit.Add(unit);
                     unit.OnDiscoveredEvent?.Invoke();
+                }
             }
             else
             {
-                if (unit.GetTeam() == ETeam.Red)
-                    aiUnit.Remove(unit);
-
-
-
+                aiUnit.Remove(unit);
             }
         }
 
@@ -296,8 +267,8 @@ public class CurrentStateManager : MonoBehaviour
                 
                 if (!factory.IsDiscovered)
                 {
-                 visiblePlayerFactory.Add(factory);
-                  factory.OnDiscoveredEvent?.Invoke();
+                    visiblePlayerFactory.Add(factory);
+                    factory.OnDiscoveredEvent?.Invoke();
                 }
             }
         }

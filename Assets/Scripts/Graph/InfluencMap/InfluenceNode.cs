@@ -6,18 +6,18 @@ using UnityEngine;
 [Serializable]
 public class InfluenceNode : Node
 {
-    public ETeam faction;
+    public ETeam team;
     public float value = 0f;
 
     public bool SetValue(ETeam f, float v)
     {
         if (f == ETeam.Neutral)
         {
-            faction = f; value = v;
+            team = f; value = v;
             return true;
         }
 
-        if (f == faction)
+        if (f == team)
         {
             value += v;
             return true;
@@ -25,7 +25,7 @@ public class InfluenceNode : Node
         else if (v > value)
         {
             value = v;
-            faction = f;
+            team = f;
             return true;
         }
         return false;
