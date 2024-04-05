@@ -568,7 +568,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &398602914
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -602,8 +602,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1776657144}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &509548323 stripped
@@ -1569,7 +1568,7 @@ Camera:
   far clip plane: 150
   field of view: 60
   orthographic: 1
-  orthographic size: 200
+  orthographic size: 510
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -1614,7 +1613,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _cameraBoxMaterial: {fileID: 2100000, guid: 51a702396b284bc46a7684e1ff539da3, type: 2}
   lineWidth: 0.012
-  mapCollider: {fileID: 398602914}
+  mapCollider: {fileID: 1776657142}
   _minmap: {fileID: 1451793185}
 --- !u!114 &1466590748 stripped
 MonoBehaviour:
@@ -2277,7 +2276,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 398602915}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &1857385670 stripped
 RectTransform:
@@ -3111,4 +3110,5 @@ SceneRoots:
   - {fileID: 7323399335918567124}
   - {fileID: 1451793186}
   - {fileID: 1750858923}
+  - {fileID: 1776657144}
   - {fileID: 398602915}
