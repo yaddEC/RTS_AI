@@ -31,6 +31,19 @@ public class FogOfWarSystem : MonoBehaviour
         FogQuadParent.gameObject.SetActive(true);
     }
 
+    public float MapSeenPercent()
+    {
+        int gridSeenCount = 0;
+        int totalGridCount = 0;
+        foreach (int value in PreviousVisibilityGrid.Values)
+        { 
+            if (value > 1)
+                gridSeenCount++;
+            totalGridCount++;
+        }
+        return gridSeenCount*100/totalGridCount;
+    }
+
     private Vector2Int GetPositionInGrid(Vector2 p)
     {
         return new Vector2Int
@@ -102,6 +115,11 @@ public class FogOfWarSystem : MonoBehaviour
     public void UpdateTextures(int team)
     {
         FogTexture.SetTexture(VisibilityGrid, PreviousVisibilityGrid, team);
+    }
+
+    public void UpdateScoutNeeds()
+    {
+
     }
 
     public bool IsVisible(int team, Vector2 position)

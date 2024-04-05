@@ -94,11 +94,17 @@ public class CurrentStateManager : MonoBehaviour
 
     void FixedUpdate()
     {
+        
         GameDuration = Time.realtimeSinceStartup;
         controlPoints = GameServices.GetControllerByTeam(ETeam.Red).TotalBuildPoints;
+        if(Input.GetKeyDown(KeyCode.LeftAlt)) 
+        {
+            Debug.Log(FOWSystem.MapSeenPercent());
+        }
         UpdateUnitVisibility();
         UpdateBuildingVisibility();
         UpdateFactoriesVisibility();
+
     }
 
     public static void NewTowerDiscovered()
@@ -159,50 +165,56 @@ public class CurrentStateManager : MonoBehaviour
     }
     private void UpdateUnitVisibility()
     {
-        List<Unit> allUnits = GameServices.GetControllerByTeam(ETeam.Blue).UnitList;
-        allUnits.AddRange(GameServices.GetControllerByTeam(ETeam.Red).UnitList);
-
-        
-
-        foreach (Unit unit in allUnits)
+        foreach (Unit unit in GameServices.GetControllerByTeam(ETeam.Blue).UnitList)
         {
 
             if (FOWSystem.IsVisible(1 << (int)ETeam.Red, unit.Visibility.Position))
             {
-                switch (unit.GetTeam())
-                {
-                    case ETeam.Red:
-                        if(!aiUnit.Contains(unit))
-                            aiUnit.Add(unit);
-                        break;
 
-                    case ETeam.Blue:
-                        if (!visiblePlayerUnit.Contains(unit))
-                            visiblePlayerUnit.Add(unit);
-                        break;
+                if (unit.GetTeam() == ETeam.Blue)
+                    if (!visiblePlayerUnit.Contains(unit))
+                        visiblePlayerUnit.Add(unit);
 
-                }
 
-                if (!unit.IsDiscovered )
+                if (!unit.IsDiscovered)
                     unit.OnDiscoveredEvent?.Invoke();
             }
             else
             {
-                switch (unit.GetTeam())
-                {
-                    case ETeam.Red:
-                        aiUnit.Remove(unit);
-                        break;
+                if (unit.GetTeam() == ETeam.Blue)
+                    visiblePlayerUnit.Remove(unit);
 
-                    case ETeam.Blue:
-                        visiblePlayerUnit.Remove(unit);
-                        break;
 
-                }
 
-                
             }
         }
+        foreach (Unit unit in GameServices.GetControllerByTeam(ETeam.Red).UnitList)
+        {
+
+            if (FOWSystem.IsVisible(1 << (int)ETeam.Red, unit.Visibility.Position))
+            {
+
+                if (unit.GetTeam() == ETeam.Red)
+                    if (!visiblePlayerUnit.Contains(unit))
+                        aiUnit.Add(unit);
+
+
+                if (!unit.IsDiscovered)
+                    unit.OnDiscoveredEvent?.Invoke();
+            }
+            else
+            {
+                if (unit.GetTeam() == ETeam.Red)
+                    aiUnit.Remove(unit);
+
+
+
+            }
+        }
+
+
+
+       
     }
 
     private void UpdateBuildingVisibility()
@@ -249,52 +261,61 @@ public class CurrentStateManager : MonoBehaviour
                     AvailableTowers.Add(building);
                 }
             }
-            else
-            {
-               //todo
-            }
+
         }
     }
 
     private void UpdateFactoriesVisibility()
     {
-        List<Factory> allFactories = GameServices.GetControllerByTeam(ETeam.Blue).GetFactoryList;
-        allFactories.AddRange(GameServices.GetControllerByTeam(ETeam.Red).GetFactoryList);
+    //Fusing list to do one loop is more memory expensive...
 
-        foreach (Factory factory in allFactories)
+        foreach (Factory factory in GameServices.GetControllerByTeam(ETeam.Blue).GetFactoryList)
         {
             if (FOWSystem.IsVisible(1 << (int)ETeam.Red, factory.Visibility.Position))
             {
                 
                 if (!factory.IsDiscovered)
                 {
-                    switch (factory.GetTeam())
-                    {
-                        case ETeam.Red:
-                            aiFactory.Add(factory);
-                            break;
+                 visiblePlayerFactory.Add(factory);
+                  factory.OnDiscoveredEvent?.Invoke();
+                }
+            }
+        }
 
-                        case ETeam.Blue:
-                            visiblePlayerFactory.Add(factory);
-                            break;
+        foreach (Factory factory in GameServices.GetControllerByTeam(ETeam.Red).GetFactoryList)
+        {
+            if (FOWSystem.IsVisible(1 << (int)ETeam.Red, factory.Visibility.Position))
+            {
 
-                    }
-
+                if (!factory.IsDiscovered )
+                {
+                    aiFactory.Add(factory);
                     factory.OnDiscoveredEvent?.Invoke();
                 }
             }
-            else
-            {
-            }
-
-            if (FOWSystem.WasVisible(1 << (int)ETeam.Red, factory.Visibility.Position))
-            {
-                //todo
-            }
-            else
-            {
-                //false, todo
-            }
         }
+    }
+
+    public static bool isEarlyGame()
+    {
+        if(Instance.GameDuration < 350)
+            return true;
+        return false;
+    }
+
+    public static bool isMidGame()
+    {
+        if (Instance.GameDuration > 350 && Instance.GameDuration < 600)
+            return true;
+
+        return false;
+    }
+
+    public static bool isLateGame()
+    {
+        if (Instance.GameDuration >600)
+            return true;
+
+        return false;
     }
 }
