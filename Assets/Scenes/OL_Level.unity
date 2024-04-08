@@ -552,59 +552,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0d9616ec63050ca4fa2fc0cc793599d0, type: 3}
---- !u!1 &398602913
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 398602915}
-  - component: {fileID: 398602914}
-  m_Layer: 0
-  m_Name: TerrainWrapper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!65 &398602914
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 398602913}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1000, y: 20, z: 1000}
-  m_Center: {x: 500, y: 0, z: 500}
---- !u!4 &398602915
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 398602913}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &509548323 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8220275900254332727, guid: 6274f44d969a12f4f9c683eb6eef2d05,
@@ -1525,7 +1472,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1451793186}
   - component: {fileID: 1451793185}
-  - component: {fileID: 1451793187}
+  - component: {fileID: 1451793188}
   m_Layer: 0
   m_Name: MinimapCamera
   m_TagString: Untagged
@@ -1599,7 +1546,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!114 &1451793187
+--- !u!114 &1451793188
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1611,10 +1558,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e91f30446a1f1d40aa1fc1d17379ad5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cameraBoxMaterial: {fileID: 2100000, guid: 51a702396b284bc46a7684e1ff539da3, type: 2}
+  _showCameraPosition: 1
   lineWidth: 0.012
   mapCollider: {fileID: 1776657142}
-  _minmap: {fileID: 1451793185}
 --- !u!114 &1466590748 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7323399335524938800, guid: 2ab01d8ebdd0d0048a9d597426a3a800,
@@ -3111,4 +3057,3 @@ SceneRoots:
   - {fileID: 1451793186}
   - {fileID: 1750858923}
   - {fileID: 1776657144}
-  - {fileID: 398602915}
