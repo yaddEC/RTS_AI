@@ -94,8 +94,6 @@ public class CurrentStateManager : MonoBehaviour
 
     void FixedUpdate()
     {
-        
-        GameDuration = Time.realtimeSinceStartup;
         controlPoints = GameServices.GetControllerByTeam(ETeam.Red).TotalBuildPoints;
         if(Input.GetKeyDown(KeyCode.LeftAlt)) 
         {
@@ -183,8 +181,6 @@ public class CurrentStateManager : MonoBehaviour
             {
                 if (unit.GetTeam() == ETeam.Blue)
                     visiblePlayerUnit.Remove(unit);
-
-
 
             }
         }

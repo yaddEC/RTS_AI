@@ -37,11 +37,11 @@ public class FogOfWarSystem : MonoBehaviour
         int totalGridCount = 0;
         foreach (int value in PreviousVisibilityGrid.Values)
         { 
-            if (value > 1)
+            if (value==2)
                 gridSeenCount++;
             totalGridCount++;
         }
-        return gridSeenCount*100/totalGridCount;
+        return gridSeenCount*100/(totalGridCount/2);//Grid count divided by 2 for accurate result
     }
 
     private Vector2Int GetPositionInGrid(Vector2 p)
