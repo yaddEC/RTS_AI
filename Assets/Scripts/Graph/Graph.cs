@@ -82,7 +82,7 @@ public class Graph : MonoBehaviour
     {
         NodeList.Clear();
 
-        GridStartPos = transform.position + new Vector3(-GridSizeH / 2f, 0f, -GridSizeV / 2f);
+        GridStartPos = transform.position;
 
         NbTilesH = GridSizeH / SquareSize;
         NbTilesV = GridSizeV / SquareSize;
@@ -110,7 +110,7 @@ public class Graph : MonoBehaviour
 
         Node node = CreateNode();
         node.Position = pos;
-
+        
         return node;
     }
 
@@ -237,12 +237,12 @@ public class Graph : MonoBehaviour
         Gizmos.color = Color.yellow;
         for (int i = 0; i < NbTilesV + 1; i++)
         {
-            Vector3 startPos = new Vector3(-GridSizeH / 2f, gridHeight, -GridSizeV / 2f + i * SquareSize);
+            Vector3 startPos = transform.position;
             Gizmos.DrawLine(startPos, startPos + Vector3.right * GridSizeV);
 
             for (int j = 0; j < NbTilesH + 1; j++)
             {
-                startPos = new Vector3(-GridSizeH / 2f + j * SquareSize, gridHeight, -GridSizeV / 2f);
+                startPos = transform.position;
                 Gizmos.DrawLine(startPos, startPos + Vector3.forward * GridSizeV);
             }
         }

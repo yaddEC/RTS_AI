@@ -12,7 +12,7 @@ public class Unit : BaseEntity
     float LastActionDate = 0f;
     BaseEntity EntityTarget = null;
     TargetBuilding CaptureTarget = null;
-    NavMeshAgent NavMeshAgent;
+    public NavMeshAgent NavMeshAgent;
 
     public List<UtilityBehavior> behaviors;
     public UtilityBehavior currentBehavior;
@@ -90,6 +90,7 @@ public class Unit : BaseEntity
             else
                 ComputeRepairing();
         }
+        //Debug.Log(pos);
 	}
     #endregion
 

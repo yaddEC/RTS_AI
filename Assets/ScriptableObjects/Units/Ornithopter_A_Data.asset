@@ -17,6 +17,8 @@ MonoBehaviour:
   Cost: 3
   BuildDuration: 3
   MaxHP: 75
+  Radius: 3
+  Influence: 1
   DPS: 15
   AttackFrequency: 0.8
   AttackDistanceMax: 20

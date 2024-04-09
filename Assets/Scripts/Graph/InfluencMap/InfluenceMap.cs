@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 
 public class InfluenceMap : Graph
@@ -19,149 +20,136 @@ public class InfluenceMap : Graph
     public float UpdateFrequency = 0.5f;
     private float LastUpdateTime = float.MinValue;
 
-    public List<Unit> AllUnitList;
-    public List<Factory> AllFactoryList;
-    public List<TargetBuilding> AllTowerList;
+    public ETeam InfluenceTeam = ETeam.Blue;
 
     private bool IsGraphCreated = false;
-    private bool IsInitialized = false;
+
+    [SerializeField]
+    private List<InfluenceNode> DiscoveredNodes = new List<InfluenceNode>();
 
 
     private void Awake()
     {
         CreateTiledGrid();
         OnGraphCreated += () => { IsGraphCreated = true; };
+        LastUpdateTime = Time.time;
     }
-
-    private void Update()
+    private void LateUpdate()
     {
         if (!IsGraphCreated)
             return;
 
-        if (!IsInitialized)
-        {
-            //UnitList.Clear();
-            //UnitList.AddRange(FindObjectsOfType<Unit>());
-            IsInitialized = true;
-        }
-
+        UpdateNode();
         // TODO : don't update influence map if no Unit has moved
         if (Time.time - LastUpdateTime > UpdateFrequency)
         {
             ComputeInfluence();
+            LastUpdateTime = Time.time;
         }
     }
-
     protected override Node CreateNode()
     {
         return new InfluenceNode();
     }
 
+    private void UpdateNode()
+    {
+        foreach (Node node in NodeList)
+        {
+            if (!DiscoveredNodes.Contains(node as InfluenceNode))
+            {
+                if (CurrentStateManager.Instance.GetFogOfWarSystem.WasVisible((int)InfluenceTeam, new Vector2(node.Position.x, node.Position.z)) ||
+                    CurrentStateManager.Instance.GetFogOfWarSystem.IsVisible((int)InfluenceTeam, new Vector2(node.Position.x, node.Position.z)))
+                {
+                    Gizmos.color = Color.yellow;
+                    Gizmos.DrawSphere(node.Position, 3);
+                    DiscoveredNodes.Add(node as InfluenceNode);
+                }
+            }
+        }
+    }
+
     #region Influence Map
-    public void AddUnit(Unit u)
-    {
-        //if (UnitList.Contains(u))
-        //    return;
-        //UnitList.Add(u);
-    }
-
-    public void RemoveUnit(Unit u)
-    {
-        //UnitList.Remove(u);
-    }
-
     public void ComputeInfluence()
     {
         // Reset all influence nodes
         foreach (InfluenceNode node in NodeList)
-            node.SetValue(ETeam.Neutral, 0f);
-
-        List<InfluenceNode> pending = new List<InfluenceNode>();
-        List<InfluenceNode> visited = new List<InfluenceNode>();
-        List<InfluenceNode> frontier;
+            node.SetValue(ETeam.Neutral, 0.2f);
 
         //Set node value for unit
-        foreach (Unit u in AllUnitList)
+        foreach (Unit u in CurrentStateManager.Instance.AIUnits)
         {
-            pending.Clear();
-            visited.Clear();
-            Vector3 uPos = u.transform.position;
-            InfluenceNode node = GetNode(uPos) as InfluenceNode;
-            pending.Add(node);
-
-            //BFS for assigning influence
-            for (int i = 1; i <= u.GetUnitData.Radius; i++)
-            {
-                frontier = new List<InfluenceNode>();
-                foreach (InfluenceNode n in pending)
-                {
-                    if (visited.Contains(n))
-                        continue;
-                    visited.Add(n);
-                    n.SetValue(u.GetTeam(), u.GetUnitData.GetInfluence(i));
-
-                    foreach (Node neighbour in n.Neighbours)
-                        frontier.Add(neighbour as InfluenceNode);
-                }
-                pending = new List<InfluenceNode>(frontier);
-            }
+            AssigningInfluence(u.transform.position, u.GetTeam(), u.GetUnitData.Radius, u.GetUnitData.Influence) ;
         }
-
-        //Set node value for factory
-        foreach (Factory u in AllFactoryList)
+        foreach (Unit u in CurrentStateManager.Instance.PlayerUnits)
         {
-            pending.Clear();
-            visited.Clear();
-            Vector3 uPos = u.transform.position;
-            InfluenceNode node = GetNode(uPos) as InfluenceNode;
-            pending.Add(node);
-
-            //BFS for assigning influence
-            for (int i = 1; i <= u.GetFactoryData.Radius; i++)
-            {
-                frontier = new List<InfluenceNode>();
-                foreach (InfluenceNode n in pending)
-                {
-                    if (visited.Contains(n))
-                        continue;
-                    visited.Add(n);
-                    n.SetValue(u.GetTeam(), u.GetFactoryData.GetInfluence(i));
-
-                    foreach (Node neighbour in n.Neighbours)
-                        frontier.Add(neighbour as InfluenceNode);
-                }
-                pending = new List<InfluenceNode>(frontier);
-            }
+            AssigningInfluence(u.transform.position, u.GetTeam(), u.GetUnitData.Radius, u.GetUnitData.Influence);
+        }
+        //Set node value for factory
+        foreach (Factory u in CurrentStateManager.Instance.AIFactories)
+        {
+            AssigningInfluence(u.transform.position, u.GetTeam(), u.GetFactoryData.Radius, u.GetFactoryData.Influence);
+        }
+        foreach (Factory u in CurrentStateManager.Instance.PlayerFactories)
+        {
+            AssigningInfluence(u.transform.position, u.GetTeam(), u.GetFactoryData.Radius, u.GetFactoryData.Influence);
         }
 
         //Set node value for tower
-        foreach (TargetBuilding u in AllTowerList)
+        foreach (TargetBuilding u in GameServices.GetTargetBuildings())
         {
-            pending.Clear();
-            visited.Clear();
-            Vector3 uPos = u.transform.position;
-            InfluenceNode node = GetNode(uPos) as InfluenceNode;
-            pending.Add(node);
-
-            //BFS for assigning influence
-            for (int i = 1; i <= u.GetRadius; i++)
-            {
-                frontier = new List<InfluenceNode>();
-                foreach (InfluenceNode n in pending)
-                {
-                    if (visited.Contains(n))
-                        continue;
-                    visited.Add(n);
-                    n.SetValue(u.GetTeam(), u.GetInfluence(i));
-
-                    foreach (Node neighbour in n.Neighbours)
-                        frontier.Add(neighbour as InfluenceNode);
-                }
-                pending = new List<InfluenceNode>(frontier);
-            }
+            AssigningInfluence(u.transform.position, u.GetTeam(), u.GetRadius, u.GetInfluence);
         }
     }
 
+    private void AssigningInfluence(Vector3 entityPos, ETeam team, int radius, float influence)
+    {
+        List<InfluenceNode> visited = new List<InfluenceNode>();
+        InfluenceNode node = GetNode(entityPos) as InfluenceNode;
+
+        // BFS for assigning influence
+        Queue<InfluenceNode> frontier = new Queue<InfluenceNode>();
+        frontier.Enqueue(node);
+
+        int currentRadius = 1;
+        int nodesLeftInLayer = 1;
+        int nodesInNextLayer = 0;
+
+        while (currentRadius < radius)
+        {
+            InfluenceNode currentNode = frontier.Dequeue();
+            nodesLeftInLayer--;
+
+            if (!visited.Contains(currentNode))
+            {
+                visited.Add(currentNode);
+                currentNode.SetValue(team, CalculateInfluence(influence, radius, currentRadius));
+
+                foreach (InfluenceNode neighbour in currentNode.Neighbours)
+                {
+                    if (!visited.Contains(neighbour))
+                    {
+                        frontier.Enqueue(neighbour);
+                        nodesInNextLayer++;
+                    }
+                }
+            }
+
+            if (nodesLeftInLayer == 0)
+            {
+                nodesLeftInLayer = nodesInNextLayer;
+                nodesInNextLayer = 0;
+                currentRadius++;
+            }
+
+        }
+    }
+
+    private float CalculateInfluence(float influence, int radius, int locationDistance)
+    {
+        return influence - influence / radius * locationDistance;
+    }
+    
     #endregion
 
     #region Gizmos
@@ -171,16 +159,15 @@ public class InfluenceMap : Graph
         for (int i = 0; i < NodeList.Count; i++)
         {
             InfluenceNode node = NodeList[i] as InfluenceNode;
-            if (node != null)
+            if (node != null && node.team != ETeam.Neutral)
             {
-                Color nodeColor = node.faction switch
+                Color nodeColor = node.team switch
                 {
                     ETeam.Blue => Color.blue,
                     ETeam.Red => Color.red,
                     ETeam.Neutral => Color.black,
                     _ => throw new System.NotImplementedException()
                 };
-
                 nodeColor.a = Mathf.Max(node.value, 0.1f);
                 Gizmos.color = nodeColor;
                 Gizmos.DrawCube(node.Position, Vector3.one * SquareSize * 0.95f);
