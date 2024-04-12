@@ -28,7 +28,7 @@ MonoBehaviour:
   RepairFrequency: 1
   RepairDistanceMax: 10
   Speed: 50
-  AngularSpeed: 300
+  AngularSpeed: 50
   Acceleration: 20
   IsFlying: 0
   BulletPrefab: {fileID: 6953520636668906323, guid: 99fb79db4e0a60441b86bfee63b1eddc,

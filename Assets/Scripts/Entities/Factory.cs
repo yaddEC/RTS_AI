@@ -2,6 +2,18 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+
+public class UnitBuildOrder
+{
+    public int UnitMenuIndex { get; set; }
+    public bool IsScout { get; set; }
+
+    public UnitBuildOrder(int unitMenuIndex, bool isScout)
+    {
+        UnitMenuIndex = unitMenuIndex;
+        IsScout = isScout;
+    }
+}
 public sealed class Factory : BaseEntity
 {
     [SerializeField]
@@ -22,7 +34,7 @@ public sealed class Factory : BaseEntity
 
     [SerializeField]
     int MaxBuildingQueueSize = 5;
-    Queue<int> BuildingQueue = new Queue<int>();
+    Queue<UnitBuildOrder> BuildingQueue = new Queue<UnitBuildOrder>();
     public enum State
     {
         Available = 0,
@@ -95,7 +107,7 @@ public sealed class Factory : BaseEntity
                 break;
 
             case State.UnderConstruction:
-                // $$$ TODO : improve construction progress rendering
+
                 if (Time.time > EndBuildDate)
                 {
                     CurrentState = State.Available;
@@ -108,15 +120,16 @@ public sealed class Factory : BaseEntity
             case State.BuildingUnit:
                 if (Time.time > EndBuildDate)
                 {
-                    OnUnitBuilt?.Invoke(BuildUnit());
-                    OnUnitBuilt = null; // remove registered methods
+                    Unit builtUnit = BuildUnit();  
+                    OnUnitBuilt?.Invoke(builtUnit);
+                    OnUnitBuilt = null;  
+
                     CurrentState = State.Available;
 
-                    // manage build queue : chain with new unit build if necessary
                     if (BuildingQueue.Count != 0)
                     {
-                        int unitIndex = BuildingQueue.Dequeue();
-                        StartBuildUnit(unitIndex);
+                        UnitBuildOrder nextOrder = BuildingQueue.Dequeue();
+                        StartBuildUnit(nextOrder.UnitMenuIndex, nextOrder.IsScout);
                     }
                 }
                 else if (BuildGaugeImage)
@@ -124,6 +137,7 @@ public sealed class Factory : BaseEntity
                 break;
         }
     }
+
     #endregion
     void Factory_OnDead()
     {
@@ -185,14 +199,15 @@ public sealed class Factory : BaseEntity
     public int GetQueuedCount(int unitIndex)
     {
         int counter = 0;
-        foreach(int id in BuildingQueue)
+        foreach (UnitBuildOrder order in BuildingQueue)
         {
-            if (id == unitIndex)
+            if (order.UnitMenuIndex == unitIndex)
                 counter++;
         }
         return counter;
     }
-    public bool RequestUnitBuild(int unitMenuIndex)
+
+    public bool RequestUnitBuild(int unitMenuIndex, bool isScout = false)
     {
         int cost = GetUnitCost(unitMenuIndex);
         if (Controller.TotalBuildPoints < cost || BuildingQueue.Count >= MaxBuildingQueueSize)
@@ -200,16 +215,16 @@ public sealed class Factory : BaseEntity
 
         Controller.TotalBuildPoints -= cost;
 
-        StartBuildUnit(unitMenuIndex);
+        StartBuildUnit(unitMenuIndex, isScout);
 
         return true;
     }
-    void StartBuildUnit(int unitMenuIndex)
+    void StartBuildUnit(int unitMenuIndex, bool Scouting = false)
     {
         if (IsUnitIndexValid(unitMenuIndex) == false)
             return;
 
-        // Factory is being constucted
+        // Factory is being constructed
         if (CurrentState == State.UnderConstruction)
             return;
 
@@ -217,27 +232,35 @@ public sealed class Factory : BaseEntity
         if (CurrentState == State.BuildingUnit)
         {
             if (BuildingQueue.Count < MaxBuildingQueueSize)
-                BuildingQueue.Enqueue(unitMenuIndex);
-            return;
+            {
+                BuildingQueue.Enqueue(new UnitBuildOrder(unitMenuIndex, Scouting));  
+                return;
+            }
         }
 
+        StartUnitConstruction(unitMenuIndex, Scouting);
+    }
+
+    void StartUnitConstruction(int unitMenuIndex, bool isScout)
+    {
         CurrentBuildDuration = GetBuildableUnitData(unitMenuIndex).BuildDuration;
         //Debug.Log("currentBuildDuration " + CurrentBuildDuration);
 
         CurrentState = State.BuildingUnit;
         EndBuildDate = Time.time + CurrentBuildDuration;
-
         RequestedEntityBuildIndex = unitMenuIndex;
 
         OnUnitBuilt += (Unit unit) =>
         {
             if (unit != null)
             {
+                unit.isScout = isScout;
                 Controller.AddUnit(unit);
                 (Controller as PlayerController)?.UpdateFactoryBuildQueueUI(RequestedEntityBuildIndex);
             }
         };
     }
+
 
     // Finally spawn requested unit
     Unit BuildUnit()
@@ -288,22 +311,24 @@ public sealed class Factory : BaseEntity
             return;
 
         CurrentState = State.Available;
+        if (RequestedEntityBuildIndex >= 0)
+            Controller.TotalBuildPoints += GetUnitCost(RequestedEntityBuildIndex);
 
-        // refund build points
-        Controller.TotalBuildPoints += GetUnitCost(RequestedEntityBuildIndex);
-        foreach(int unitIndex in BuildingQueue)
+        foreach (UnitBuildOrder order in BuildingQueue)
         {
-            Controller.TotalBuildPoints += GetUnitCost(unitIndex);
+            Controller.TotalBuildPoints += GetUnitCost(order.UnitMenuIndex);
         }
         BuildingQueue.Clear();
 
-        BuildGaugeImage.fillAmount = 0f;
+        if (BuildGaugeImage)
+            BuildGaugeImage.fillAmount = 0f;
         CurrentBuildDuration = 0f;
         RequestedEntityBuildIndex = -1;
 
         OnBuildCanceled?.Invoke();
         OnBuildCanceled = null;
     }
+
     #endregion
 
     #region Factory building methods

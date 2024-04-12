@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UIElements;
@@ -12,11 +13,15 @@ public class Unit : BaseEntity
     float LastActionDate = 0f;
     BaseEntity EntityTarget = null;
     TargetBuilding CaptureTarget = null;
+    public Squad currentSquad = null;
     public NavMeshAgent NavMeshAgent;
 
     public List<UtilityBehavior> behaviors;
     public UtilityBehavior currentBehavior;
-    
+    public bool isScout= false;
+    //
+
+
 
     public UnitDataScriptable GetUnitData { get { return UnitData; } }
     public int Cost { get { return UnitData.Cost; } }
@@ -31,11 +36,15 @@ public class Unit : BaseEntity
         HP = UnitData.MaxHP;
         OnDeadEvent += Unit_OnDead;
         OnDiscoveredEvent += Unit_OnDiscovered;
+
     }
     void Unit_OnDead()
     {
         if (IsCapturing())
             StopCapture();
+
+        if (isScout)
+            CurrentStateManager.Instance.ScoutingForce--;
 
         if (GetUnitData.DeathFXPrefab)
         {
@@ -79,9 +88,15 @@ public class Unit : BaseEntity
             Init(Team);
 
         base.Start();
+
+        if (isScout)
+            currentBehavior = gameObject.AddComponent<ScoutBehavior>();
     }
     override protected void Update()
     {
+       if(currentBehavior!=null)
+            currentBehavior.UpdateBehavior();
+
         // Attack / repair task debug test $$$ to be removed for AI implementation
         if (EntityTarget != null)
         {
@@ -92,6 +107,8 @@ public class Unit : BaseEntity
         }
         //Debug.Log(pos);
 	}
+
+    
     #endregion
 
     #region IRepairable

@@ -41,15 +41,20 @@ public class CurrentStateManager : MonoBehaviour
 
     
     List<Unit> visiblePlayerUnit;
-    List<Factory> visiblePlayerFactory;
+    public List<Factory> visiblePlayerFactory;
     [SerializeField]
-    List<TargetBuilding> visiblePlayerTower;
+    public List<TargetBuilding> visiblePlayerTower;
 
   
     List<Unit> aiUnit;
     List<Factory> aiFactory;
     [SerializeField]
     List<TargetBuilding> aiTower;
+
+
+    public int ScoutingNeeds = 0;
+
+    public int ScoutingForce = 0;
 
     public static CurrentStateManager Instance { get; private set; }
 
@@ -102,7 +107,7 @@ public class CurrentStateManager : MonoBehaviour
         controlPoints = GameServices.GetControllerByTeam(ETeam.Red).TotalBuildPoints;
         if(Input.GetKeyDown(KeyCode.LeftAlt)) 
         {
-            Debug.Log(FOWSystem.MapSeenPercent());
+            Debug.Log(GetMapSeenPercent());
         }
         UpdateUnitVisibility();
         UpdateBuildingVisibility();
@@ -285,6 +290,15 @@ public class CurrentStateManager : MonoBehaviour
         }
     }
 
+    public static bool IsVisible(Vector2 position)
+    {
+        return Instance.FOWSystem.IsVisible(1 << (int)ETeam.Red, position);
+    }
+    public static bool WasVisible(Vector2 position)
+    {
+        return Instance.FOWSystem.WasVisible(1 << (int)ETeam.Red, position);
+    }
+
     public static bool isEarlyGame()
     {
         if(Instance.GameDuration < 350)
@@ -307,4 +321,37 @@ public class CurrentStateManager : MonoBehaviour
 
         return false;
     }
+
+    public static float GetMapSeenPercent() 
+    {
+        return Instance.FOWSystem.MapSeenPercent();
+
+    }
+    public static bool IsPositionWalkable(Vector3 position)
+    {
+        UnityEngine.AI.NavMeshHit hit;
+
+ 
+        float min = 50; 
+        float max = 445;  
+
+        // Check if the position is within these boundaries
+        if (position.x < min || position.x > max || position.z < min || position.z > max)
+        {
+            return false;
+        }
+
+        if (UnityEngine.AI.NavMesh.SamplePosition(position, out hit, 0.1f, UnityEngine.AI.NavMesh.AllAreas))
+        {
+            int walkableMask = 1 << UnityEngine.AI.NavMesh.GetAreaFromName("Walkable");
+            if ((hit.mask & walkableMask) != 0)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+
 }
