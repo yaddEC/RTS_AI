@@ -13,6 +13,7 @@ public class UnitController : MonoBehaviour
     [SerializeField]
     protected int StartingBuildPoints = 15;
 
+    [SerializeField]
     protected int _TotalBuildPoints = 0;
     public int TotalBuildPoints
     {
@@ -47,7 +48,7 @@ public class UnitController : MonoBehaviour
     protected List<Unit> SelectedUnitList = new List<Unit>();
     protected List<Factory> FactoryList = new List<Factory>();
     public List<Factory> GetFactoryList { get { return FactoryList; } }
-    protected Factory SelectedFactory = null;
+    public Factory SelectedFactory = null;
 
     // events
     protected Action OnBuildPointsUpdated;
@@ -146,7 +147,7 @@ public class UnitController : MonoBehaviour
         };
         FactoryList.Add(factory);
     }
-    virtual protected void SelectFactory(Factory factory)
+    virtual public void SelectFactory(Factory factory)
     {
         if (factory == null || factory.IsUnderConstruction)
             return;
@@ -161,7 +162,7 @@ public class UnitController : MonoBehaviour
             SelectedFactory.SetSelected(false);
         SelectedFactory = null;
     }
-    protected bool RequestUnitBuild(int unitMenuIndex)
+    public bool RequestUnitBuild(int unitMenuIndex)
     {
         if (SelectedFactory == null)
             return false;

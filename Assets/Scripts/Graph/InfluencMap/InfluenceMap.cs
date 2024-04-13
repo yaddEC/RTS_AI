@@ -19,14 +19,7 @@ public class InfluenceMap : Graph
 
     public float UpdateFrequency = 0.5f;
     private float LastUpdateTime = float.MinValue;
-
-    public ETeam InfluenceTeam = ETeam.Blue;
-
     private bool IsGraphCreated = false;
-
-    [SerializeField]
-    private List<InfluenceNode> DiscoveredNodes = new List<InfluenceNode>();
-
 
     private void Awake()
     {
@@ -39,7 +32,6 @@ public class InfluenceMap : Graph
         if (!IsGraphCreated)
             return;
 
-        UpdateNode();
         // TODO : don't update influence map if no Unit has moved
         if (Time.time - LastUpdateTime > UpdateFrequency)
         {
@@ -50,23 +42,6 @@ public class InfluenceMap : Graph
     protected override Node CreateNode()
     {
         return new InfluenceNode();
-    }
-
-    private void UpdateNode()
-    {
-        foreach (Node node in NodeList)
-        {
-            if (!DiscoveredNodes.Contains(node as InfluenceNode))
-            {
-                if (CurrentStateManager.Instance.GetFogOfWarSystem.WasVisible((int)InfluenceTeam, new Vector2(node.Position.x, node.Position.z)) ||
-                    CurrentStateManager.Instance.GetFogOfWarSystem.IsVisible((int)InfluenceTeam, new Vector2(node.Position.x, node.Position.z)))
-                {
-                    Gizmos.color = Color.yellow;
-                    Gizmos.DrawSphere(node.Position, 3);
-                    DiscoveredNodes.Add(node as InfluenceNode);
-                }
-            }
-        }
     }
 
     #region Influence Map

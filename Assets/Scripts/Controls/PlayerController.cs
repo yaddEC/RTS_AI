@@ -448,7 +448,7 @@ public sealed class PlayerController : UnitController
     {
         PlayerMenuController.UpdateFactoryBuildQueueUI(entityIndex, SelectedFactory);
     }
-    protected override void SelectFactory(Factory factory)
+    public override void SelectFactory(Factory factory)
     {
         if (factory == null || factory.IsUnderConstruction)
             return;
