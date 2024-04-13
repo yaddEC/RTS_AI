@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Serialization;
 
 public class FogOfWarSystem : MonoBehaviour
@@ -41,10 +42,10 @@ public class FogOfWarSystem : MonoBehaviour
                 gridSeenCount++;
             totalGridCount++;
         }
-        return gridSeenCount*100/(totalGridCount/2);//Grid count divided by 2 for accurate result
+        return gridSeenCount*100/(totalGridCount/2);
     }
 
-    private Vector2Int GetPositionInGrid(Vector2 p)
+    public Vector2Int GetPositionInGrid(Vector2 p)
     {
         return new Vector2Int
         {
@@ -131,6 +132,13 @@ public class FogOfWarSystem : MonoBehaviour
     public bool WasVisible(int team, Vector2 position)
     {
         Vector2Int posGrid = GetPositionInGrid(position);
-        return PreviousVisibilityGrid.IsValue(team, posGrid.x, posGrid.y);
+        if (posGrid.x >= 0 && posGrid.y >= 0 && posGrid.x < GridWidth && posGrid.y < GridHeight)
+        {
+            return PreviousVisibilityGrid.IsValue(team, posGrid.x, posGrid.y);
+        }
+        return true;
     }
+
+
+
 }

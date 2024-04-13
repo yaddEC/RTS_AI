@@ -457,7 +457,7 @@ public sealed class PlayerController : UnitController
 
         PlayerMenuController.UpdateFactoryMenu(SelectedFactory, RequestUnitBuild, EnterFactoryBuildMode);
     }
-    protected override void UnselectCurrentFactory()
+    public override void UnselectCurrentFactory()
     {
         //Debug.Log("UnselectCurrentFactory");
 

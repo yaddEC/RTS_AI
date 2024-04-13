@@ -45,7 +45,7 @@ public class UnitController : MonoBehaviour
         get;
         protected set;
     }
-    protected List<Unit> SelectedUnitList = new List<Unit>();
+    public List<Unit> SelectedUnitList = new List<Unit>();
     protected List<Factory> FactoryList = new List<Factory>();
     public List<Factory> GetFactoryList { get { return FactoryList; } }
     public Factory SelectedFactory = null;
@@ -55,13 +55,13 @@ public class UnitController : MonoBehaviour
     protected Action OnCaptureTarget;
 
     #region Unit methods
-    protected void UnselectAllUnits()
+    public void UnselectAllUnits()
     {
         foreach (Unit unit in SelectedUnitList)
             unit.SetSelected(false);
         SelectedUnitList.Clear();
     }
-    protected void SelectAllUnits()
+    public void SelectAllUnits()
     {
         foreach (Unit unit in UnitList)
             unit.SetSelected(true);
@@ -69,7 +69,7 @@ public class UnitController : MonoBehaviour
         SelectedUnitList.Clear();
         SelectedUnitList.AddRange(UnitList);
     }
-    protected void SelectAllUnitsByTypeId(int typeId)
+    public void SelectAllUnitsByTypeId(int typeId)
     {
         UnselectCurrentFactory();
         UnselectAllUnits();
@@ -83,24 +83,24 @@ public class UnitController : MonoBehaviour
             unit.SetSelected(true);
         }
     }
-    protected void SelectUnitList(List<Unit> units)
+    public void SelectUnitList(List<Unit> units)
     {
         foreach (Unit unit in units)
             unit.SetSelected(true);
         SelectedUnitList.AddRange(units);
     }
-    protected void SelectUnitList(Unit [] units)
+    public void SelectUnitList(Unit [] units)
     {
         foreach (Unit unit in units)
             unit.SetSelected(true);
         SelectedUnitList.AddRange(units);
     }
-    protected void SelectUnit(Unit unit)
+    public void SelectUnit(Unit unit)
     {
         unit.SetSelected(true);
         SelectedUnitList.Add(unit);
     }
-    protected void UnselectUnit(Unit unit)
+    public void UnselectUnit(Unit unit)
     {
         unit.SetSelected(false);
         SelectedUnitList.Remove(unit);
@@ -156,7 +156,7 @@ public class UnitController : MonoBehaviour
         SelectedFactory.SetSelected(true);
         UnselectAllUnits();
     }
-    virtual protected void UnselectCurrentFactory()
+    virtual public void UnselectCurrentFactory()
     {
         if (SelectedFactory != null)
             SelectedFactory.SetSelected(false);
@@ -169,7 +169,15 @@ public class UnitController : MonoBehaviour
 
         return SelectedFactory.RequestUnitBuild(unitMenuIndex);
     }
-    protected bool RequestFactoryBuild(int factoryIndex, Vector3 buildPos)
+    public bool RequestUnitBuild(int unitMenuIndex, bool isScout = false)
+    {
+        if (SelectedFactory == null)
+            return false;
+
+        return SelectedFactory.RequestUnitBuild(unitMenuIndex, isScout);
+    }
+
+    public bool RequestFactoryBuild(int factoryIndex, Vector3 buildPos)
     {
         if (SelectedFactory == null)
             return false;
