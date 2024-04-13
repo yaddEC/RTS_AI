@@ -35,28 +35,28 @@ public class TacticManager
     public void Init(AIController AiController)
     {
         controller = AiController;
-        int nbUnits = 0;
-        while (nbUnits < 6)
-        {
-            if (controller.GetFactoryList.Count > 0 && controller.SelectedFactory == null)
-            {
-                controller.SelectFactory(controller.GetFactoryList[0]);
-            }
+        //int nbUnits = 0;
+        //while (nbUnits < 6)
+        //{
+        //    if (controller.GetFactoryList.Count > 0 && controller.SelectedFactory == null)
+        //    {
+        //        controller.SelectFactory(controller.GetFactoryList[0]);
+        //    }
 
-            if (controller.SelectedFactory != null && controller.TotalBuildPoints >= controller.SelectedFactory.GetUnitCost(0))
-            {
-                bool success = controller.RequestUnitBuild(0);
-                if (success)
-                {
-                    nbUnits++;
-                    Debug.Log("scout spawned :D");
-                }
-                else
-                {
-                    Debug.Log("couldnt spawn scout D:");
-                }
-            }
-        }
+        //    if (controller.SelectedFactory != null && controller.TotalBuildPoints >= controller.SelectedFactory.GetUnitCost(0))
+        //    {
+        //        bool success = controller.RequestUnitBuild(0);
+        //        if (success)
+        //        {
+        //            nbUnits++;
+        //            Debug.Log("scout spawned :D");
+        //        }
+        //        else
+        //        {
+        //            Debug.Log("couldnt spawn scout D:");
+        //        }
+        //    }
+        //}
         currentSquad = controller.gameObject.AddComponent<Squad>();
         
         //for (int i = 0; i < 3; i++)
@@ -88,16 +88,8 @@ public class TacticManager
     {
         if (!IsInit) 
         {
-            if (controller.UnitList.Count == 6)
-            {
-                currentSquad.SetUnitsList(controller.UnitList);
-                IsInit = true;
-            }
-            else
-            {
-                Debug.Log(controller.UnitList.Count);
-                return;
-            }
+            currentSquad.SetUnitsList(controller.UnitList);
+            IsInit = true;
         }
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
         RaycastHit raycastInfo;

@@ -16,6 +16,7 @@ public sealed class AIController : UnitController
     TacticManager tacticManager;
  
     bool tacticIsInit;
+
     #region MonoBehaviour methods
 
     protected override void Awake()
@@ -46,9 +47,6 @@ public sealed class AIController : UnitController
         tacticManager.Update();
     }
 
-
-
-
-
+    #endregion
 
 }
