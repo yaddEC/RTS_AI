@@ -1,5 +1,10 @@
 ﻿using UnityEngine;
-
+public enum EntityType
+{
+    None,
+    Heavy,
+    Light,
+} 
 public class EntityDataScriptable : ScriptableObject
 {
     [Header("Build Data")]
@@ -7,6 +12,7 @@ public class EntityDataScriptable : ScriptableObject
     public string Caption = "Unknown Unit";
     public int Cost = 1;
     public float BuildDuration = 1f;
+    public EntityType EntityType = EntityType.None;
 
     [Header("Health Points")]
     public int MaxHP = 100;

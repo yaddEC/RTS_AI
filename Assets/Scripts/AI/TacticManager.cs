@@ -7,9 +7,8 @@ using UnityEngine;
 
 
 // creation d'unite + bat et assigniation au squad
-//assigniation des objectif des squads + def position action
-[Serializable]
-public class TacticManager
+// assigniation des objectif des squads + def position action
+public class TacticManager : MonoBehaviour 
 {
     [SerializeField]
     List<Squad> squads;
@@ -25,10 +24,10 @@ public class TacticManager
     [SerializeField]
     Squad currentSquad;
     //temp
-    public TacticManager(AIController aIController) 
+    void Start()
     {
         squads = new List<Squad>();
-        controller = aIController;
+        currentBehavior = gameObject.AddComponent<CreateUnitBehaviour>();
     }
 
     public void SetController(AIController aiController) { controller = aiController; }
@@ -84,29 +83,29 @@ public class TacticManager
     }
 
 
-    public void Update()
+    public void UpdateTacticManager()
     {
-        if (!IsInit) 
-        {
-            currentSquad.SetUnitsList(controller.UnitList);
-            IsInit = true;
-        }
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        RaycastHit raycastInfo;
-        int floorMask = 1 << LayerMask.NameToLayer("Floor");
+        //if (!IsInit) 
+        //{
+        //    currentSquad.SetUnitsList(controller.UnitList);
+        //    IsInit = true;
+        //}
+        //Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        //RaycastHit raycastInfo;
+        //int floorMask = 1 << LayerMask.NameToLayer("Floor");
 
-        if(Input.GetKeyDown(KeyCode.Z)) { currentSquad.SetCurrentFormation(Formation.DEFEND); }
-        else if(Input.GetKeyDown(KeyCode.X)) { currentSquad.SetCurrentFormation(Formation.ATTACK); }
-        else if (Input.GetKeyDown(KeyCode.C)) { currentSquad.SetCurrentFormation(Formation.KITE); }
+        //if(Input.GetKeyDown(KeyCode.Z)) { currentSquad.SetCurrentFormation(Formation.DEFEND); }
+        //else if(Input.GetKeyDown(KeyCode.X)) { currentSquad.SetCurrentFormation(Formation.ATTACK); }
+        //else if (Input.GetKeyDown(KeyCode.C)) { currentSquad.SetCurrentFormation(Formation.KITE); }
 
-        if (Physics.Raycast(ray, out raycastInfo, Mathf.Infinity, floorMask) && Input.GetMouseButtonUp(1))
-        {
-            if (currentSquad != null) 
-            {
-                currentSquad.SetTargetPos(raycastInfo.point);
-            }
-        }
-
+        //if (Physics.Raycast(ray, out raycastInfo, Mathf.Infinity, floorMask) && Input.GetMouseButtonUp(1))
+        //{
+        //    if (currentSquad != null) 
+        //    {
+        //        currentSquad.SetTargetPos(raycastInfo.point);
+        //    }
+        //}
+        currentBehavior.UpdateBehavior();
     }
 
 }

@@ -16,6 +16,7 @@ MonoBehaviour:
   Caption: Tank
   Cost: 4
   BuildDuration: 5
+  EntityType: 1
   MaxHP: 150
   Radius: 3
   Influence: 1

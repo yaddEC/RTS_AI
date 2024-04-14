@@ -16,6 +16,7 @@ MonoBehaviour:
   Caption: Quad
   Cost: 3
   BuildDuration: 3
+  EntityType: 2
   MaxHP: 100
   Radius: 3
   Influence: 1

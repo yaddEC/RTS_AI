@@ -16,6 +16,7 @@ MonoBehaviour:
   Caption: Trike
   Cost: 2
   BuildDuration: 2
+  EntityType: 2
   MaxHP: 75
   Radius: 3
   Influence: 1

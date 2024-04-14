@@ -16,6 +16,7 @@ MonoBehaviour:
   Caption: Heavy Factory
   Cost: 15
   BuildDuration: 30
+  EntityType: 1
   MaxHP: 10000
   Radius: 15
   Influence: 1

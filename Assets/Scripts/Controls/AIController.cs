@@ -28,7 +28,7 @@ public sealed class AIController : UnitController
     protected override void Start()
     {
         base.Start();
-        tacticManager = new TacticManager(this);
+        tacticManager = gameObject.AddComponent<TacticManager>();
         tacticManager.SetController(this);
     }
 
@@ -44,7 +44,7 @@ public sealed class AIController : UnitController
             tacticIsInit = true;
             tacticManager.Init(this);
         }
-        tacticManager.Update();
+        tacticManager.UpdateTacticManager();
     }
 
     #endregion

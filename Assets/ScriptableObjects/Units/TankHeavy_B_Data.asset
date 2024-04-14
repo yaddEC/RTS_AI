@@ -16,6 +16,7 @@ MonoBehaviour:
   Caption: Heavy Tank B
   Cost: 5
   BuildDuration: 15
+  EntityType: 1
   MaxHP: 200
   Radius: 3
   Influence: 1

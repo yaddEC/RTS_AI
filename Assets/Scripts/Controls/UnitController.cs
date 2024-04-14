@@ -12,7 +12,7 @@ public class UnitController : MonoBehaviour
 
     [SerializeField]
     protected int StartingBuildPoints = 15;
-
+    public int GetStartingPoints { get { return StartingBuildPoints; } }
     [SerializeField]
     protected int _TotalBuildPoints = 0;
     public int TotalBuildPoints

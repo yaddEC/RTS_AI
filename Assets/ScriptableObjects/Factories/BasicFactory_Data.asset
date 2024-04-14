@@ -16,6 +16,7 @@ MonoBehaviour:
   Caption: Light Factory
   Cost: 10
   BuildDuration: 20
+  EntityType: 2
   MaxHP: 5000
   Radius: 5
   Influence: 3

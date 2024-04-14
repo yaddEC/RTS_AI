@@ -33,8 +33,9 @@ public sealed class Factory : BaseEntity
     UnitController Controller = null;
 
     [SerializeField]
-    int MaxBuildingQueueSize = 5;
+    public int MaxBuildingQueueSize = 5;
     Queue<UnitBuildOrder> BuildingQueue = new Queue<UnitBuildOrder>();
+    public Queue<UnitBuildOrder> GetBuildingQueue { get { return BuildingQueue; } }
     public enum State
     {
         Available = 0,

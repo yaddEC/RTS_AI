@@ -16,6 +16,7 @@ MonoBehaviour:
   Caption: Trooper
   Cost: 1
   BuildDuration: 1
+  EntityType: 2
   MaxHP: 50
   Radius: 3
   Influence: 1
