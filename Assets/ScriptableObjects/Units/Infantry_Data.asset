@@ -28,7 +28,7 @@ MonoBehaviour:
   RPS: 10
   RepairFrequency: 1
   RepairDistanceMax: 10
-  Speed: 50
+  Speed: 5
   AngularSpeed: 50
   Acceleration: 20
   IsFlying: 0

@@ -64,8 +64,11 @@ public abstract class BaseEntity : MonoBehaviour, ISelectable, IDamageable, IRep
     #region ISelectable
     public void SetSelected(bool selected)
     {
-        IsSelected = selected;
-        SelectedSprite?.SetActive(IsSelected);
+        if(this!=null) 
+        { 
+            IsSelected = selected;
+            SelectedSprite?.SetActive(IsSelected);
+        }
     }
     public ETeam GetTeam()
     {

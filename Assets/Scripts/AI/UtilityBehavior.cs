@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public abstract class UtilityBehavior : MonoBehaviour
@@ -49,53 +50,25 @@ public abstract class UtilityBehavior : MonoBehaviour
         
     }
 
-    public static UtilityBehavior GetBestBehavior(UtilityBehavior[] allies)
+    public static UtilityBehavior GetBestBehavior(List<UtilityBehavior> behaviors)
     {
-        //allies = ally.GetComponents<UtilityBehavior>();
-        UtilityBehavior bestBehavior = null;
-        float highestRank = float.NegativeInfinity;
-        float highestWeight = float.NegativeInfinity;
-        float totalWeight = 0;
+        List<UtilityBehavior> viableBehaviors = behaviors.Where(b => b.GetWeight() > 0).ToList();
+        float highestRank = viableBehaviors.Max(b => b.GetRank());
+        List<UtilityBehavior> highestRankedBehaviors = viableBehaviors.Where(b => b.GetRank() == highestRank).ToList();
+        float highestWeight = highestRankedBehaviors.Max(b => b.GetWeight());
+        float cutoffRatio = 0.2f;
+        List<UtilityBehavior> finalCandidates = highestRankedBehaviors.Where(b => b.GetWeight() >= highestWeight * cutoffRatio).ToList();
+        float totalWeight = finalCandidates.Sum(b => b.GetWeight());
+        float randomPoint = Random.value * totalWeight;
+        float cumulativeWeight = 0f;
 
-        foreach (UtilityBehavior behavior in allies)
+        foreach (var behavior in finalCandidates)
         {
-            float currentRank = behavior.GetRank();
-            float currentWeight = behavior.GetWeight();
-
-            if (currentWeight > 0)
-            {
-                totalWeight += currentWeight;
-
-                if (currentRank > highestRank)
-                {
-                    highestRank = currentRank;
-                    highestWeight = currentWeight;
-                }
-            }
+            cumulativeWeight += behavior.GetWeight();
+            if (cumulativeWeight >= randomPoint)
+                return behavior;
         }
 
-        List<UtilityBehavior> topRankedBehaviors = new List<UtilityBehavior>();
-        foreach (UtilityBehavior behavior in allies)
-        {
-            if (behavior.GetRank() == highestRank)
-                topRankedBehaviors.Add(behavior);
-        }
-
-        float threshold = 0.2f * highestWeight;
-        topRankedBehaviors.RemoveAll(b => b.GetWeight() < threshold);
-
-        float randomWeight = UnityEngine.Random.value * totalWeight;
-        float accumulatedWeight = 0;
-        foreach (UtilityBehavior behavior in topRankedBehaviors)
-        {
-            accumulatedWeight += behavior.GetWeight();
-            if (accumulatedWeight >= randomWeight)
-            {
-                bestBehavior = behavior;
-                break;
-            }
-        }
-
-        return bestBehavior;
+        return null; 
     }
 }

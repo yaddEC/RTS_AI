@@ -22,6 +22,7 @@ public class CameraController : MonoBehaviour
     [SerializeField] private bool _disableCameraMovement = false;
     private void Start()
     {
+        _disableCameraMovement = false;
         _initialPosition = new Vector3(248.0f, 100.0f,248.0f);
         _camera = GetComponent<Camera>();
     }

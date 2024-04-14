@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,13 +11,26 @@ public class ScoutBehavior : UtilityBehavior
     public bool destinationReached = true;
     float mapSeenThreshold = 80f;
     float initialScoutingRadius = 70.0f;
+    Vector3 lastPos;
+    int lastPosCounter;
     float currentScoutingRadius;
+    MapCoverageConsideration mapCoverageConsideration;
     Unit unit;
 
     public override void Start()
     {
         currentScoutingRadius = initialScoutingRadius;
         unit = GetComponent<Unit>();
+        mapCoverageConsideration = gameObject.AddComponent<MapCoverageConsideration>();
+        Considerations.Add(mapCoverageConsideration);
+        lastPos = Vector3.zero;
+
+    }
+    public override void Reset()
+    {
+        if (lastPos == unit.transform.position)
+            destinationReached = true;
+
     }
 
     public override void UpdateBehavior()
@@ -26,6 +40,7 @@ public class ScoutBehavior : UtilityBehavior
 
     private void PerformScouting()
     {
+        lastPos = unit.transform.position;
         if (destinationReached)
         {
             if (CurrentStateManager.GetMapSeenPercent() < mapSeenThreshold)
