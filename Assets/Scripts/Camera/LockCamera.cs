@@ -11,7 +11,7 @@ public class LockCamera : MonoBehaviour
     void Start()
     {
         cameraControllerScript = GetComponent<CameraController>();
-        cameraControllerScript.enabled = false;
+
     }
 
 

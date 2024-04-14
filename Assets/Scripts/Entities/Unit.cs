@@ -18,6 +18,10 @@ public class Unit : BaseEntity
 
     public List<UtilityBehavior> behaviors;
     public UtilityBehavior currentBehavior;
+
+    private float behaviorCheckInterval = 2.0f;
+    private float timeSinceLastCheck = 0.0f;
+
     public bool isScout= false;
     //
 
@@ -89,13 +93,30 @@ public class Unit : BaseEntity
 
         base.Start();
 
+        if(Team==ETeam.Red)
+        {
+            behaviors.Add(gameObject.AddComponent<CaptureTowerBehavior>());
+        }
+
         if (isScout)
-            currentBehavior = gameObject.AddComponent<ScoutBehavior>();
+            behaviors.Add(gameObject.AddComponent<ScoutBehavior>());
+
     }
     override protected void Update()
     {
-       if(currentBehavior!=null)
+        timeSinceLastCheck += Time.deltaTime;
+        if (timeSinceLastCheck >= behaviorCheckInterval)
+        {
+            currentBehavior = UtilityBehavior.GetBestBehavior(behaviors);
+            timeSinceLastCheck = 0.0f; 
+
+            if (currentBehavior != null)
+                currentBehavior.Reset();   
+        }
+
+        if (currentBehavior != null)
             currentBehavior.UpdateBehavior();
+
 
         // Attack / repair task debug test $$$ to be removed for AI implementation
         if (EntityTarget != null)
@@ -108,7 +129,9 @@ public class Unit : BaseEntity
         //Debug.Log(pos);
 	}
 
-    
+
+
+
     #endregion
 
     #region IRepairable
