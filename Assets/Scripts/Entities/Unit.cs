@@ -50,6 +50,7 @@ public class Unit : BaseEntity
         if (isScout)
             CurrentStateManager.Instance.ScoutingForce--;
 
+
         if (GetUnitData.DeathFXPrefab)
         {
             GameObject fx = Instantiate(GetUnitData.DeathFXPrefab, transform);
@@ -104,19 +105,21 @@ public class Unit : BaseEntity
     }
     override protected void Update()
     {
-        timeSinceLastCheck += Time.deltaTime;
-        if (timeSinceLastCheck >= behaviorCheckInterval)
+        if (Team == ETeam.Red)
         {
-            currentBehavior = UtilityBehavior.GetBestBehavior(behaviors);
-            timeSinceLastCheck = 0.0f; 
+            timeSinceLastCheck += Time.deltaTime;
+            if (timeSinceLastCheck >= behaviorCheckInterval)
+            {
+                currentBehavior = UtilityBehavior.GetBestBehavior(behaviors);
+                timeSinceLastCheck = 0.0f;
+
+                if (currentBehavior != null)
+                    currentBehavior.Reset();
+            }
 
             if (currentBehavior != null)
-                currentBehavior.Reset();   
+                currentBehavior.UpdateBehavior();
         }
-
-        if (currentBehavior != null)
-            currentBehavior.UpdateBehavior();
-
 
         // Attack / repair task debug test $$$ to be removed for AI implementation
         if (EntityTarget != null)
