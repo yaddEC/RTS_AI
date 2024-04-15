@@ -40,27 +40,26 @@ public class StrategyManager : MonoBehaviour
 
    void Start()
    {
-        _unit = GetComponent<Unit>();
-    
-        switch(StrategyState)
-        {
-            case StrategyBehavior.EAgressive:
-            {
-                _behaviors.Add(gameObject.AddComponent<AggressiveStrategyBehavior>());
-            }
-            break;
-            case StrategyBehavior.EDefensive:
-            {
-                _behaviors.Add(gameObject.AddComponent<DefensiveStrategyBehavior>());
-            }
-            break;
-            case StrategyBehavior.EEconomic:
-            default:
-            {
-                _behaviors.Add(gameObject.AddComponent<EconomicStrategyBehavior>());
-            }
-            break;
-        }
+        //_unit = GetComponent<Unit>();
+        //switch(StrategyState)
+        //{
+        //    case StrategyBehavior.EAgressive:
+        //    {
+        //        _behaviors.Add(gameObject.AddComponent<AggressiveStrategyBehavior>());
+        //    }
+        //    break;
+        //    case StrategyBehavior.EDefensive:
+        //    {
+        //        _behaviors.Add(gameObject.AddComponent<DefensiveStrategyBehavior>());
+        //    }
+        //    break;
+        //    case StrategyBehavior.EEconomic:
+        //    default:
+        //    {
+        //        _behaviors.Add(gameObject.AddComponent<EconomicStrategyBehavior>());
+        //    }
+        //    break;
+        //}
 
     }
 
@@ -93,25 +92,25 @@ public class StrategyManager : MonoBehaviour
         }
     }
 
-    public void Update(AIController controller)
+    public void UpdateStrategy(AIController controller)
     {
         ScoutManager(controller);
 
-        CoolDown -= Time.deltaTime;
-        if(CoolDown <= 0.0f)
-        {
-            UtilityBehavior bestBehaviour = UtilityBehavior.GetBestBehavior(_behaviors);
+        //CoolDown -= Time.deltaTime;
+        //if(CoolDown <= 0.0f)
+        //{
+        //    UtilityBehavior bestBehaviour = UtilityBehavior.GetBestBehavior(_behaviors);
 
-            if (_currentBehavior != bestBehaviour)
-            {
-                _currentBehavior = bestBehaviour;
+        //    if (_currentBehavior != bestBehaviour)
+        //    {
+        //        _currentBehavior = bestBehaviour;
 
-                _currentBehavior.Reset();
-            }
+        //        _currentBehavior.Reset();
+        //    }
 
-            CoolDown = 20.0f;
-        }
-        _currentBehavior.UpdateBehavior();
+        //    CoolDown = 20.0f;
+        //}
+        //_currentBehavior.UpdateBehavior();
     }
 
 
