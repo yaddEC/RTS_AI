@@ -3,7 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 [Serializable]
-public class StrategyManager { 
+public class StrategyManager 
+{
+
+    public List<UtilityBehavior> behaviors;
+    public UtilityBehavior currentBehavior;
 
 
     void ScoutingNeedCalculator()
@@ -54,8 +58,8 @@ public class StrategyManager {
     public void Update(AIController controller)
     {
         ScoutManager(controller);
-
-
     }
+
+
 
 }
