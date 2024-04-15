@@ -2,10 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EconomicStrategyBehavior : UtilityBehavior
+public class AggressiveBehavior : UtilityBehavior
 {
+
     public override void Start()
     {
+
 
     }
 
@@ -16,10 +18,9 @@ public class EconomicStrategyBehavior : UtilityBehavior
 
     public override void UpdateBehavior()
     {
-
-        if (strategyManager.StrategyState != StrategyBehavior.EEconomic)
+        if (strategyManager.StrategyState != StrategyBehavior.EAgressive)
             return;
-        strategyManager.StrategyState = StrategyBehavior.EEconomic;
+        strategyManager.StrategyState = StrategyBehavior.EAgressive;
     }
 
     public override void Trigger()

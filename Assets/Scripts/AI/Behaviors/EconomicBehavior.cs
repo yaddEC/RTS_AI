@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DefensiveStrategyBehavior : UtilityBehavior
+public class EconomicBehavior : UtilityBehavior
 {
     public override void Start()
     {
@@ -17,9 +17,9 @@ public class DefensiveStrategyBehavior : UtilityBehavior
     public override void UpdateBehavior()
     {
 
-        if (strategyManager.StrategyState != StrategyBehavior.EDefensive)
+        if (strategyManager.StrategyState != StrategyBehavior.EEconomic)
             return;
-        strategyManager.StrategyState = StrategyBehavior.EDefensive;
+        strategyManager.StrategyState = StrategyBehavior.EEconomic;
     }
 
     public override void Trigger()

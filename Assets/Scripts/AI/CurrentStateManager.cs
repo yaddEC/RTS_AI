@@ -124,12 +124,12 @@ public class CurrentStateManager : MonoBehaviour
     {
         switch (team)
         {
-            case ETeam.Red:
+            case ETeam.Blue:
                 Instance.estimated_playerUnitTotalCount += 1;
                 Instance.estimated_playerLightUnitCount += 1;
                 break;
 
-            case ETeam.Blue:
+            case ETeam.Red:
                 Instance.aiUnitTotalCount += 1;
                 Instance.aiLightUnitCount += 1;
                 break;
@@ -142,12 +142,12 @@ public class CurrentStateManager : MonoBehaviour
     {
         switch (team)
         {
-            case ETeam.Red:
+            case ETeam.Blue:
                 Instance.estimated_playerUnitTotalCount += 1;
                 Instance.estimated_playerLightUnitCount += 1;
                 break;
 
-            case ETeam.Blue:
+            case ETeam.Red:
                 Instance.aiUnitTotalCount += 1;
                 Instance.aiHeavyUnitCount += 1;
                 break;
