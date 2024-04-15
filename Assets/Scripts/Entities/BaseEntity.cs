@@ -21,7 +21,7 @@ public abstract class BaseEntity : MonoBehaviour, ISelectable, IDamageable, IRep
         }
     }
 
-    protected int HP = 0;
+   
     protected Action OnHpUpdated;
     protected GameObject SelectedSprite = null;
     protected Text HPText = null;
@@ -33,6 +33,7 @@ public abstract class BaseEntity : MonoBehaviour, ISelectable, IDamageable, IRep
     public bool IsSelected { get; protected set; }
     public bool IsAlive { get; protected set; }
     public bool IsDiscovered { get; protected set; } = false;
+    public int HP { get; protected set; } = 0;
     virtual public void Init(ETeam _team)
     {
         if (IsInitialized)

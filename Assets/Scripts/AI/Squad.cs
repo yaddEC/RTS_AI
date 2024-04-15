@@ -17,10 +17,9 @@ public class Squad : MonoBehaviour
     private List<Unit> Units;
     private List<UtilityBehavior> behaviors;
     private UtilityBehavior currentBehavior;
-    [SerializeField]
-    private ApproachType currentApproach;
-    [SerializeField]
-    private Vector3? targetPoint;
+
+    public ApproachType currentApproach;
+    public Vector3? targetPoint;
 
     // Start is called before the first frame update
     void Start()

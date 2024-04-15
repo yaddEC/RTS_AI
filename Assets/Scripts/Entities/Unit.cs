@@ -15,8 +15,8 @@ public class Unit : BaseEntity
     TargetBuilding CaptureTarget = null;
     public Squad currentSquad = null;
     public NavMeshAgent NavMeshAgent;
-    ApproachType individualApproach;
-
+    public ApproachType individualApproach;
+    public Vector3? squadFormationPos = null;
 
     public List<UtilityBehavior> behaviors;
     public UtilityBehavior currentBehavior;
