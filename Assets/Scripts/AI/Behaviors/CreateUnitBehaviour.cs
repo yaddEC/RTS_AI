@@ -22,7 +22,7 @@ public class CreateUnitBehaviour : UtilityBehavior
     {
         if (controller == null) 
             return;
-        validePoint = controller.GetStartingPoints + controller.CapturedTargets - controller.TotalBuildPoints;
+        validePoint = controller.TotalBuildPoints;
         if (validePoint <= 0) 
             return;
 
@@ -52,13 +52,10 @@ public class CreateUnitBehaviour : UtilityBehavior
 
     void ChooseUnit()
     {
-        if (CurrentStateManager.Instance.aiLightUnitCount <= CurrentStateManager.Instance.estimated_playerLightUnitCount)
-            spawnType = EntityType.Light;
-        else if (CurrentStateManager.Instance.aiHeavyUnitCount <= CurrentStateManager.Instance.estimated_playerHeavyUnitCount)
+        if (CurrentStateManager.Instance.aiHeavyUnitCount <  CurrentStateManager.Instance.estimated_playerHeavyUnitCount)
             spawnType = EntityType.Heavy;
-        else
-            spawnType = EntityType.None;
-        Debug.LogError(CurrentStateManager.Instance.estimated_playerLightUnitCount);
+        else 
+            spawnType = EntityType.Light;
     }
 
     void SpawnUnit()

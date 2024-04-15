@@ -43,29 +43,6 @@ public class TacticManager : MonoBehaviour
         controller = AiController;
         
         currentSquad = controller.gameObject.AddComponent<Squad>();
-        
-        //for (int i = 0; i < 3; i++)
-        //{
-        //    squads.Add(new Squad());
-        //}
-
-        //nbUnits = 0;
-        //int formationID = 0;
-        //List<Unit> units = new List<Unit>();
-        //foreach (Unit unit in controller.UnitList)
-        //{
-        //    units.Add(unit);
-        //    nbUnits++;
-        //    if (nbUnits == 6)
-        //    {
-        //        squads[formationID].SetUnitsList(units);
-        //        squads[formationID].SetCurrentFormation((Formation)formationID);
-        //        nbUnits = 0;
-        //        units.Clear();
-        //        formationID ++;
-        //    }
-        //}
-
     }
 
 
