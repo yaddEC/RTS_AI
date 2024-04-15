@@ -17,7 +17,9 @@ public class EconomicStrategyBehavior : UtilityBehavior
     public override void UpdateBehavior()
     {
 
-
+        if (strategyManager.StrategyState != StrategyBehavior.EEconomic)
+            return;
+        strategyManager.StrategyState = StrategyBehavior.EEconomic;
     }
 
     public override void Trigger()

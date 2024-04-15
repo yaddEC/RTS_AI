@@ -5,8 +5,9 @@ using UnityEngine;
 public abstract class UtilityBehavior : MonoBehaviour
 {
     public List<IConsideration> Considerations { get; set; } = new List<IConsideration>();
+    protected StrategyManager strategyManager;
 
-    public  float GetRank()
+    public float GetRank()
     {
         float maxRank = float.MinValue;
 
@@ -32,7 +33,8 @@ public abstract class UtilityBehavior : MonoBehaviour
 
     public virtual void Start()
     {
-        
+        strategyManager = gameObject.AddComponent<StrategyManager>();
+
     }
 
     public virtual void Reset()

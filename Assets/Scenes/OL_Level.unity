@@ -1095,7 +1095,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _borderSize: 1
-  _panSpeed: 30
+  _panSpeed: 10
   _panLimit: {x: 222, y: 222}
   _scrollSpeed: 1000
   _scrollLimit: {x: 10, y: 50}

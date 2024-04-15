@@ -4,10 +4,6 @@ using UnityEngine;
 
 public class DefensiveStrategyBehavior : UtilityBehavior
 {
-    Unit unit;
-    float MapDominanceConsideration; //Notre influence dans la map par rapport a l'ennemi
-    private float CoolDown = 0.0f;
-
     public override void Start()
     {
 
@@ -21,7 +17,9 @@ public class DefensiveStrategyBehavior : UtilityBehavior
     public override void UpdateBehavior()
     {
 
-
+        if (strategyManager.StrategyState != StrategyBehavior.EDefensive)
+            return;
+        strategyManager.StrategyState = StrategyBehavior.EDefensive;
     }
 
     public override void Trigger()

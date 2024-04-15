@@ -108,7 +108,7 @@ public class StrategyManager : MonoBehaviour
         //        _currentBehavior.Reset();
         //    }
 
-        //    CoolDown = 20.0f;
+        //    CoolDown = 3.0f;
         //}
         //_currentBehavior.UpdateBehavior();
     }
