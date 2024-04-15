@@ -1095,10 +1095,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _borderSize: 1
-  _panSpeed: 30
-  _panLimit: {x: 320, y: 350}
+  _panSpeed: 10
+  _panLimit: {x: 222, y: 222}
   _scrollSpeed: 1000
-  _scrollLimit: {x: 50, y: 100}
+  _scrollLimit: {x: 10, y: 50}
   _disableCameraMovement: 0
 --- !u!114 &1000121210
 MonoBehaviour:
@@ -1144,8 +1144,11 @@ MonoBehaviour:
   estimated_playerTotalDPS: 0
   estimated_playerControlledTowerCount: 0
   controlPoints: 0
+  visiblePlayerFactory: []
   visiblePlayerTower: []
   aiTower: []
+  ScoutingNeeds: 0
+  ScoutingForce: 0
 --- !u!1 &1072350725
 GameObject:
   m_ObjectHideFlags: 0
@@ -1515,7 +1518,7 @@ Camera:
   far clip plane: 150
   field of view: 60
   orthographic: 1
-  orthographic size: 510
+  orthographic size: 250
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2

@@ -18,20 +18,20 @@ public class CurrentStateManager : MonoBehaviour
     [SerializeField]
     int aiUnitTotalCount;
     [SerializeField]
-    int aiLightUnitCount;
+    public int aiLightUnitCount;
     [SerializeField]
-    int aiHeavyUnitCount;
+    public int aiHeavyUnitCount;
 
     [SerializeField]
     int estimated_playerUnitTotalCount;
     [SerializeField]
-    int estimated_playerLightUnitCount;
+    public int estimated_playerLightUnitCount;
     [SerializeField]
-    int estimated_playerHeavyUnitCount;
+    public int estimated_playerHeavyUnitCount;
     [SerializeField]
-    float aiTotalDPS;
+    public float aiTotalDPS;
     [SerializeField]
-    float estimated_playerTotalDPS;
+    public float estimated_playerTotalDPS;
 
     int aiControlledTowerCount;
     [SerializeField]
@@ -346,5 +346,10 @@ public class CurrentStateManager : MonoBehaviour
         return false;
     }
 
+    public int GetValidePointByTeam(ETeam team)
+    {
+        UnitController controller = GameServices.GetControllerByTeam(team);
+        return controller.GetStartingPoints + controller.CapturedTargets - controller.TotalBuildPoints;
+    }
 
 }
