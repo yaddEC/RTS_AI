@@ -2,29 +2,29 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DefensiveStrategyBehavior : MonoBehaviour
+public class DefensiveStrategyBehavior : UtilityBehavior
 {
     Unit unit;
     float MapDominanceConsideration; //Notre influence dans la map par rapport a l'ennemi
     private float CoolDown = 0.0f;
-    public virtual void Start()
-    {
-        unit = GetComponent<Unit>();
-        CoolDown += Time.deltaTime;
-    }
 
-    public virtual void Reset()
+    public override void Start()
     {
 
     }
 
-    public virtual void UpdateBehavior()
+    public override void Reset()
+    {
+
+    }
+
+    public override void UpdateBehavior()
     {
 
 
     }
 
-    public virtual void Trigger()
+    public override void Trigger()
     {
 
     }
