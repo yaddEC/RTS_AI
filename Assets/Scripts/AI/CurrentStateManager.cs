@@ -204,11 +204,7 @@ public class CurrentStateManager : MonoBehaviour
             {
                 aiUnit.Remove(unit);
             }
-        }
-
-
-
-       
+        }      
     }
 
     private void UpdateBuildingVisibility()
@@ -261,8 +257,6 @@ public class CurrentStateManager : MonoBehaviour
 
     private void UpdateFactoriesVisibility()
     {
-    //Fusing list to do one loop is more memory expensive...
-
         foreach (Factory factory in GameServices.GetControllerByTeam(ETeam.Blue).GetFactoryList)
         {
             if (FOWSystem.IsVisible(1 << (int)ETeam.Red, factory.Visibility.Position))
@@ -335,7 +329,6 @@ public class CurrentStateManager : MonoBehaviour
         float min = 50; 
         float max = 445;  
 
-        // Check if the position is within these boundaries
         if (position.x < min || position.x > max || position.z < min || position.z > max)
         {
             return false;

@@ -156,6 +156,19 @@ public sealed class Factory : BaseEntity
     {
         IsDiscovered = true;
     }
+
+    public float ThreatLevel()
+    {
+
+        InfluenceNode node = InfluenceMap.Instance.GetNode(transform.position) as InfluenceNode;
+        if (node.value < FactoryData.Influence && node.team == Team)
+            return node.value ;
+        else if (node.team!= Team) 
+            return node.value + 1;
+        
+        return 0;
+    }
+
     #region IRepairable
     override public bool NeedsRepairing()
     {

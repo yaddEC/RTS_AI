@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Unity.Services.Analytics.Internal;
 using UnityEngine;
 using static UnityEditor.Experimental.GraphView.GraphView;
-public enum Formation
+public enum ApproachType
 {
     ATTACK,
     DEFEND,
@@ -18,7 +18,7 @@ public class Squad : MonoBehaviour
     private List<UtilityBehavior> behaviors;
     private UtilityBehavior currentBehavior;
     [SerializeField]
-    private Formation currentFormation;
+    private ApproachType currentApproach;
     [SerializeField]
     private Vector3? targetPoint;
 
@@ -37,15 +37,15 @@ public class Squad : MonoBehaviour
         if (targetPoint == null)
             return;
         List<Vector3> pos = new List<Vector3>();
-        switch (currentFormation)
+        switch (currentApproach)
         {
-            case Formation.DEFEND:
+            case ApproachType.DEFEND:
                 pos = CircleFormation();
                 break;
-            case Formation.KITE: 
+            case ApproachType.KITE: 
                 pos = LineFormation();
                 break;
-            case Formation.ATTACK:
+            case ApproachType.ATTACK:
                 break;
         }
         if (Units.Count <= pos.Count)
@@ -115,7 +115,7 @@ public class Squad : MonoBehaviour
             Units.Add(unit);
     }
 
-    public void SetCurrentFormation(Formation formation) { currentFormation = formation; }
+    public void SetCurrentFormation(ApproachType approach) { currentApproach = approach; }
 
     public void SetTargetPos(Vector3 pos) { targetPoint = pos; }
 

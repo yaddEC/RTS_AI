@@ -15,18 +15,19 @@ public class Unit : BaseEntity
     TargetBuilding CaptureTarget = null;
     public Squad currentSquad = null;
     public NavMeshAgent NavMeshAgent;
+    ApproachType individualApproach;
+
 
     public List<UtilityBehavior> behaviors;
     public UtilityBehavior currentBehavior;
+
+    public Squad squadReference;
 
     private float behaviorCheckInterval = 2.0f;
     private float timeSinceLastCheck = 0.0f;
 
     public bool isScout= false;
-    //
-
-
-
+ 
     public UnitDataScriptable GetUnitData { get { return UnitData; } }
     public int Cost { get { return UnitData.Cost; } }
     public int GetTypeId { get { return UnitData.TypeId; } }
