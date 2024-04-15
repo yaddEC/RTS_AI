@@ -30,6 +30,8 @@ public sealed class AIController : UnitController
         base.Start();
         tacticManager = gameObject.AddComponent<TacticManager>();
         tacticManager.SetController(this);
+
+
     }
 
 
@@ -37,7 +39,8 @@ public sealed class AIController : UnitController
 
     protected override void Update()
     {
-        strategyManager.Update(this);
+        //NOTE(o.luanda):calling this function causes errors !!
+        //strategyManager.Update(this);
         base.Update();
         if (!tacticIsInit)
         {
