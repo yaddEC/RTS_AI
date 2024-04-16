@@ -21,7 +21,7 @@ public class StrategyManager : MonoBehaviour
 
     public StrategyBehavior StrategyState;
 
-
+    public AnimationCurve curve;
     void ScoutingNeedCalculator()
     {
         float sneed = 0;
