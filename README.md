@@ -11,11 +11,11 @@ LUANDA Osvaldo Bento         ------ 		(o.luanda@student.isartdigital.com)
 
 ## FEATURES
 - Strategy
-
-The strategy section is the AI's brain, establishing the long-term objectives and general plans that the AI must follow. 
-It assesses the overall situation of the game, including the player's strengths and weaknesses, as well as the resources 
-and strategic positions available on the map. Based on this assessment, it may decide to adopt an aggressive posture,
-or seek to control key points on the terrain.
+The strategy section is the AI's brain, establishing the long-term objectives 
+and general plans that the AI must follow. 
+It assesses the overall situation of the game, including the player's strengths and weaknesses, 
+as well as the resources and strategic positions available on the map. Based on this assessment,
+it may decide to adopt an aggressive posture,or seek to control key points on the terrain.
 
 - Tatics
 The tactical side is responsible for translating overall strategy into concrete action.
