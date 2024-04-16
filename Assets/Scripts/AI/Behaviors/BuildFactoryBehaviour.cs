@@ -17,6 +17,7 @@ public class BuildFactoryBehaviour : UtilityBehavior
         controller = GameServices.GetControllerByTeam(ETeam.Red) as AIController;
         checkEnemiesFactoriesConsideration = gameObject.AddComponent<CheckEnemiesFactoriesConsideration>();
         delayConsideration = gameObject.AddComponent<CraftDelayConsideration>();
+        delayConsideration.delayTime = 30.0f;
         Considerations.Add(delayConsideration);
         Considerations.Add(checkEnemiesFactoriesConsideration);
     }
