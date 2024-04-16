@@ -853,7 +853,7 @@ PrefabInstance:
     - target: {fileID: 114127896467981986, guid: dc4ee6691f59b07458286e0cfb38d82d,
         type: 3}
       propertyPath: StartingBuildPoints
-      value: 150
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 114127896467981986, guid: dc4ee6691f59b07458286e0cfb38d82d,
         type: 3}
@@ -1377,7 +1377,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FOWSystem: {fileID: 1466590748}
-  GameDuration: 0
   ExistingTower: 0
   AvailableTowers: []
   aiUnitTotalCount: 0
@@ -1390,8 +1389,11 @@ MonoBehaviour:
   estimated_playerTotalDPS: 0
   estimated_playerControlledTowerCount: 0
   controlPoints: 0
+  visiblePlayerUnit: []
   visiblePlayerFactory: []
   visiblePlayerTower: []
+  aiUnit: []
+  aiFactory: []
   aiTower: []
   ScoutingNeeds: 0
   ScoutingForce: 0
@@ -3309,7 +3311,7 @@ PrefabInstance:
     - target: {fileID: 7859672622032877473, guid: fee74b0095774cf4f9701d9fab58813d,
         type: 3}
       propertyPath: StartingBuildPoints
-      value: 150
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
