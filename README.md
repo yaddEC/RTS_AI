@@ -18,20 +18,20 @@ and strategic positions available on the map. Based on this assessment, it may d
 or seek to control key points on the terrain.
 
 - Tatics
-<img src="ScreenShots/">
 The tactical side is responsible for translating overall strategy into concrete action.
 It takes short-term decisions on building construction, unit production and how forces
 are deployed in the field. This layer adapts dynamically to changes in the game situation
 to best apply the chosen strategy.
+<img src="ScreenShots/">
 
 - Control
-<img src="ScreenShots/">
 Control operates at the most granular level, managing the individual behavior of each unit in real time.
 It governs units' immediate reactions to combat situations, enemy movements and tactical orders received.
+<img src="ScreenShots/">
 
 - Camera Position
-<img src="ScreenShots/CameraPosition.png">
 The position of the camera on the terrain is indicated by the rectangle on the mini map.
+<img src="ScreenShots/CameraPosition.png">
 
 
 
