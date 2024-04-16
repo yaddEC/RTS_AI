@@ -11,6 +11,11 @@ It is written in Unity/C#.
 
 ##        <====================FEATURES====================>
 
+# AI Logic
+To make their choices, our AIs rely on the logic known as "utility reasoning", or more precisely, "dual utility reasoning".
+Each behavior we wish to implement in our AI is a script, which inherits from the "Utility Behavior" class.
+Through different consideration store in behaviors, that returns a rank for its priority, and a weight for its importance, or "utility", depending on its environment, the AI's action manage to change without having a stated plan for each transition between said behaviors.
+
 # Strategy
 The strategy section is the AI's brain, establishing the long-term objectives 
 and general plans that the AI must follow. 
@@ -28,6 +33,7 @@ to best apply the chosen strategy.
 # Control
 Control operates at the most granular level, managing the individual behavior of each unit in real time.
 It governs units' immediate reactions to combat situations, enemy movements and tactical orders received.
+
 
 <img src="ScreenShots/AI.png">
 
