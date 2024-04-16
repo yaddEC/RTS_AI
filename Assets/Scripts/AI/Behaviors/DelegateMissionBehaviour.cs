@@ -54,7 +54,7 @@ public class DelegateMissionBehaviour : UtilityBehavior
                 break ;
 
             case StrategyBehavior.EEconomic:
-                squad.currentApproach = (ApproachType)Random.Range(0, 1);
+                squad.currentApproach = (ApproachType)Random.Range(0, 2);
                 if (squad.currentApproach == ApproachType.ATTACK)
                 {
                     objectifPos = SelectTargetBuilding();

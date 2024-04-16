@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Net;
+using System.Threading;
 using UnityEngine;
 
 public class CurrentStateManager : MonoBehaviour
@@ -8,8 +9,7 @@ public class CurrentStateManager : MonoBehaviour
     [SerializeField]
     private FogOfWarSystem FOWSystem;
     
-    [SerializeField]
-    float GameDuration;
+
 
     public int ExistingTower;
     [SerializeField]
@@ -84,7 +84,6 @@ public class CurrentStateManager : MonoBehaviour
             aiHeavyUnitCount = 0;
             aiTotalDPS = 0;
 
-            GameDuration = 0;
 
             DontDestroyOnLoad(gameObject);
         }
@@ -299,14 +298,14 @@ public class CurrentStateManager : MonoBehaviour
 
     public static bool isEarlyGame()
     {
-        if(Instance.GameDuration < 350)
+        if(Time.realtimeSinceStartup < 350)
             return true;
         return false;
     }
 
     public static bool isMidGame()
     {
-        if (Instance.GameDuration > 350 && Instance.GameDuration < 600)
+        if (Time.realtimeSinceStartup > 350 && Time.realtimeSinceStartup < 600)
             return true;
 
         return false;
@@ -314,7 +313,7 @@ public class CurrentStateManager : MonoBehaviour
 
     public static bool isLateGame()
     {
-        if (Instance.GameDuration >600)
+        if (Time.realtimeSinceStartup > 600)
             return true;
 
         return false;

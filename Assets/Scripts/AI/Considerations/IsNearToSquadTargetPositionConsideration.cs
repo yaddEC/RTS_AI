@@ -19,7 +19,7 @@ public class IsNearToSquadTargetPositionConsideration : MonoBehaviour, IConsider
         if (unit.currentSquad != null && unit.squadFormationPos != null)
         {
             float distanceToTarget = Vector3.Distance(unit.transform.position, unit.squadFormationPos.Value);
-            return distanceToTarget < 10 ? 1 : 0;
+            return distanceToTarget < 15 ? 1 : 0;
         }
         return 0;
     }

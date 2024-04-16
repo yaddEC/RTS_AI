@@ -91,15 +91,16 @@ public class StrategyManager : MonoBehaviour
         {
           UtilityBehavior bestBehaviour = UtilityBehavior.GetBestBehavior(_behaviors);
 
-              if (_currentBehavior != bestBehaviour)
+              if (_currentBehavior != bestBehaviour && bestBehaviour != null )
               {
                   _currentBehavior = bestBehaviour;
 
                   _currentBehavior.Reset();
                }
 
-               CoolDown = 3.0f;
+               CoolDown = 30.0f;
         }
+        if(_currentBehavior!=null)
             _currentBehavior.UpdateBehavior();
     }
 

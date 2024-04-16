@@ -53,7 +53,7 @@ public class BuildFactoryBehaviour : UtilityBehavior
         foreach (TargetBuilding building in CurrentStateManager.Instance.aiTower)
         {
             InfluenceNode node = InfluenceMap.Instance.GetNode(building.transform.position) as InfluenceNode;
-            if (node.value >= building.GetInfluence && node.value < 10)
+            if (node.value >= building.GetInfluence-1 && node.value < 3)
             {
                 return building;
             }

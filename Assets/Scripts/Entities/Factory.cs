@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -149,7 +150,15 @@ public sealed class Factory : BaseEntity
         }
 
         if(Team==ETeam.Red)
+        {
             CurrentStateManager.Instance.aiFactory.Remove(this);
+
+        }
+        else
+        {
+            if (CurrentStateManager.Instance.visiblePlayerFactory.Contains(this))
+                CurrentStateManager.Instance.visiblePlayerFactory.Remove(this);
+        }
 
        GameServices.GetGameState().DecreaseTeamScore(Team);
         Destroy(gameObject);

@@ -17,7 +17,7 @@ public class Unit : BaseEntity
     public NavMeshAgent NavMeshAgent;
     public ApproachType individualApproach;
     public Vector3? squadFormationPos = null;
-
+    public Vector3 squadFormationPos2 = Vector3.zero;
     public List<UtilityBehavior> behaviors;
     public UtilityBehavior currentBehavior;
 
@@ -44,7 +44,7 @@ public class Unit : BaseEntity
     void Unit_OnDead()
     {
        
-            
+      
         
         if (IsCapturing())
             StopCapture();
@@ -144,6 +144,9 @@ public class Unit : BaseEntity
     {
         if (Team == ETeam.Red)
         {
+            if(squadFormationPos !=null)
+                squadFormationPos2 = squadFormationPos.Value;
+
             timeSinceLastCheck += Time.deltaTime;
             if (timeSinceLastCheck >= behaviorCheckInterval)
             {

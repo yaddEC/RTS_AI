@@ -20,8 +20,8 @@ public class IsFarToSquadTargetPositionConsideration : MonoBehaviour, IConsidera
         if (unit.currentSquad != null && unit.squadFormationPos.HasValue)
         {
             float distanceToTarget = Vector3.Distance(unit.transform.position, unit.squadFormationPos.Value);
-            value = distanceToTarget > 10 ? 1 : 0;
-            return distanceToTarget > 10 ? 1 : 0;  
+            value = distanceToTarget > 15 ? 1 : 0;
+            return distanceToTarget > 15 ? 1 : 0;  
         }
         return 0;
     }

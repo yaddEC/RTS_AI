@@ -76,16 +76,16 @@ public class CreateUnitBehaviour : UtilityBehavior
         else if (spawnType == EntityType.Light)
         {
             if (validePoint >= 3)
-                unitID = Random.Range(0, 2);
+                unitID = Random.Range(0, 3);
             else
-                unitID = Random.Range(0, validePoint - 1);
+                unitID = Random.Range(0, validePoint );
             delayConsideration.delayTime = 3.0f;
         }
         else if (spawnType == EntityType.Heavy)
         {
             if (validePoint >= 5)
             {
-                unitID = Random.Range(3, 5);
+                unitID = Random.Range(3, 6);
                 delayConsideration.delayTime = 15.0f;
             }
             else

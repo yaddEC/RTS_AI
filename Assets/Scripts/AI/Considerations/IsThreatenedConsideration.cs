@@ -13,7 +13,7 @@ public class IsThreatenedConsideration : MonoBehaviour, IConsideration
         foreach (var building in CurrentStateManager.Instance.aiTower)
             totalThreatLevel += building.ThreatLevel();
         
-        return Mathf.Clamp01(totalThreatLevel / 100); 
+        return Mathf.Clamp01(totalThreatLevel / 50); 
     }
 
     public float EvaluateMultiplier()
