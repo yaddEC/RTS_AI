@@ -5,7 +5,14 @@ using System.Linq;
 public class HealthFactoriesConsideration : MonoBehaviour, IConsideration
 {
     public Unit unit;
-    public Factory factory; 
+    public Factory factory;
+    public float value;
+    AIController controller;
+
+    public void Awake()
+    {
+        controller = GameServices.GetControllerByTeam(ETeam.Red) as AIController;
+    }
     public float EvaluateRank()
     {
         return 1;  
@@ -16,9 +23,14 @@ public class HealthFactoriesConsideration : MonoBehaviour, IConsideration
          factory = FindMostDamagedFactory() as Factory;
 
         if (factory == null)
-            return 0;
+        {
+            value = 0;
+            return value;
+        }
 
-        return Mathf.Exp(-5 * (1 - factory.HP / factory.GetFactoryData.MaxHP)); 
+        value = controller.strategyManager.curve.Evaluate( (float)factory.HP / (float)factory.GetFactoryData.MaxHP);
+        
+        return value;
     }
 
     public float EvaluateMultiplier()

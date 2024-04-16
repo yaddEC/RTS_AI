@@ -2738,6 +2738,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   StrategyState: 0
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -2.9970512
+      outSlope: -2.9970512
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.030690538
+    - serializedVersion: 3
+      time: 1
+      value: 0.00000043213367
+      inSlope: 0.13747473
+      outSlope: 0.13747473
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.051470578
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &1924697399
 MonoBehaviour:
   m_ObjectHideFlags: 0
