@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33438ee65fe702c40a35a4dc7d603393, type: 3}
   m_Name: AdvancedFactory_Data
   m_EditorClassIdentifier: 
-  TypeId: 0
+  TypeId: 1
   Caption: Heavy Factory
   Cost: 15
   BuildDuration: 30
   EntityType: 1
   MaxHP: 10000
-  Radius: 15
-  Influence: 1
+  Radius: 5
+  Influence: 4
   NbSpawnSlots: 10
   SpawnRadius: 12
   RadiusOffset: 4

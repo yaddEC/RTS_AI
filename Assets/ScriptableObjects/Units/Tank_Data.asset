@@ -19,7 +19,7 @@ MonoBehaviour:
   EntityType: 1
   MaxHP: 150
   Radius: 3
-  Influence: 1
+  Influence: 4
   DPS: 30
   AttackFrequency: 1.5
   AttackDistanceMax: 30

@@ -45,19 +45,27 @@ public class Unit : BaseEntity
     }
     void Unit_OnDead()
     {
+        currentSquad.RemoveUnit(this);
         if (IsCapturing())
             StopCapture();
 
         if (isScout)
             CurrentStateManager.Instance.ScoutingForce--;
 
+        if (Team == ETeam.Red)
+        {
+            CurrentStateManager.Instance.aiTotalDPS -= UnitData.DPS;
+        }
+        else if (Team == ETeam.Blue)
+        {
+            CurrentStateManager.Instance.estimated_playerTotalDPS -= UnitData.DPS;
+        }
 
         if (GetUnitData.DeathFXPrefab)
         {
             GameObject fx = Instantiate(GetUnitData.DeathFXPrefab, transform);
             fx.transform.parent = null;
         }
-
         Destroy(gameObject);
     }
     void Unit_OnDiscovered()

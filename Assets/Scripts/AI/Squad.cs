@@ -8,19 +8,22 @@ public enum ApproachType
 {
     ATTACK,
     DEFEND,
-    KITE
 }
 
 public class Squad : MonoBehaviour
 {
+    public int squadID;
     [SerializeField]
     private List<Unit> Units;
+    public int unitsCount { get { return Units.Count;} }
     private List<UtilityBehavior> behaviors;
     private UtilityBehavior currentBehavior;
-    [SerializeField]
-    private ApproachType currentApproach;
+    public ApproachType currentApproach;
     [SerializeField]
     private Vector3? targetPoint;
+
+    public float timer = 60.0f;
+    public bool hasMission = false;
 
     // Start is called before the first frame update
     void Start()
@@ -42,10 +45,8 @@ public class Squad : MonoBehaviour
             case ApproachType.DEFEND:
                 pos = CircleFormation();
                 break;
-            case ApproachType.KITE: 
+            case ApproachType.ATTACK: 
                 pos = LineFormation();
-                break;
-            case ApproachType.ATTACK:
                 break;
         }
         if (Units.Count <= pos.Count)
@@ -54,6 +55,9 @@ public class Squad : MonoBehaviour
                 Units[i].SetTargetPos(pos[i]);
         }
         targetPoint = null;
+        timer -= Time.deltaTime;
+        if (timer <= 0)
+            hasMission = false;
     }
 
 
@@ -115,8 +119,12 @@ public class Squad : MonoBehaviour
             Units.Add(unit);
     }
 
+    public void AddUnit(Unit unit) { Units.Add(unit); }
+    public void RemoveUnit(Unit unit) { Units.Remove(unit); }
     public void SetCurrentFormation(ApproachType approach) { currentApproach = approach; }
 
     public void SetTargetPos(Vector3 pos) { targetPoint = pos; }
+    public void SetTargetPos(Vector3? pos) { targetPoint = pos; }
+
 
 }

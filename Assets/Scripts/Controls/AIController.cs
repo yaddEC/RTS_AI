@@ -10,28 +10,22 @@ public sealed class AIController : UnitController
 
     public float spawnInterval = 10f; 
     public int trooperMenuIndex = 0;
-    [SerializeField] StrategyManager strategyManager;
+    
+    public StrategyManager strategyManager;
 
-    [SerializeField]
-    TacticManager tacticManager;
+    public TacticManager tacticManager;
  
-    bool tacticIsInit;
 
     #region MonoBehaviour methods
 
     protected override void Awake()
     {
         base.Awake();
-        tacticIsInit = false;
     }
 
     protected override void Start()
     {
         base.Start();
-        tacticManager = gameObject.AddComponent<TacticManager>();
-        tacticManager.SetController(this);
-
-
     }
 
 
@@ -41,11 +35,6 @@ public sealed class AIController : UnitController
     {
         strategyManager.UpdateStrategy(this);
         base.Update();
-        if (!tacticIsInit)
-        {
-            tacticIsInit = true;
-            tacticManager.Init(this);
-        }
         tacticManager.UpdateTacticManager();
     }
 

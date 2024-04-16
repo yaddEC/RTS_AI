@@ -10,12 +10,15 @@ public class CreateUnitBehaviour : UtilityBehavior
     EntityType spawnType = EntityType.Light;
     AIController controller;
     DPSConsideration DPSConsideration;
+    CheckEnemiesFactoriesConsideration checkEnemiesFactoriesConsideration;
     int validePoint;
     public override void Start()
     {
         controller = FindObjectOfType<AIController>();
         DPSConsideration = gameObject.AddComponent<DPSConsideration>();
+        checkEnemiesFactoriesConsideration = gameObject.AddComponent<CheckEnemiesFactoriesConsideration>();
         Considerations.Add(DPSConsideration);
+        Considerations.Add(checkEnemiesFactoriesConsideration);
     }
 
     public override void UpdateBehavior()

@@ -18,8 +18,8 @@ MonoBehaviour:
   BuildDuration: 2
   EntityType: 2
   MaxHP: 75
-  Radius: 3
-  Influence: 1
+  Radius: 2
+  Influence: 2
   DPS: 15
   AttackFrequency: 0.8
   AttackDistanceMax: 15

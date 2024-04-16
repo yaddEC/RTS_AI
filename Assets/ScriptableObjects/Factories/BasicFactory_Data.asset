@@ -18,7 +18,7 @@ MonoBehaviour:
   BuildDuration: 20
   EntityType: 2
   MaxHP: 5000
-  Radius: 5
+  Radius: 4
   Influence: 3
   NbSpawnSlots: 10
   SpawnRadius: 12

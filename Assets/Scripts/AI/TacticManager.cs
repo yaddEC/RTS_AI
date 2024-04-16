@@ -11,43 +11,41 @@ using UnityEngine;
 public class TacticManager : MonoBehaviour 
 {
     [SerializeField]
-    List<Squad> squads;
-    [SerializeField]
-    List<UtilityBehavior> behaviors;
-    [SerializeField]
-    UtilityBehavior currentBehavior;
-    [SerializeField]
     GameObject squadsGM;
+    [SerializeField]
+    public List<Squad> squads;
+
+    List<UtilityBehavior> behaviors;
+    UtilityBehavior currentBehavior;
+
+    public List<Vector3?> targetPos;
     private float behaviorCheckInterval = 3.0f;
     private float timeSinceLastCheck = 0.0f;
-    //temp
 
-    AIController controller;
+    private int AddedUnitID = 5;
 
-    bool IsInit = false;    
-    [SerializeField]
-    Squad currentSquad;
-    //temp
     public void Start()
     {
         squads = new List<Squad>();
+        targetPos = new List<Vector3?>();
+        for (int i = 0; i < 5; i++)
+        {
+            squads.Add(squadsGM.AddComponent<Squad>());
+            squads[i].squadID = i;
+            targetPos.Add(null);
+        }
         behaviors = new List<UtilityBehavior>();
         currentBehavior = null;
         behaviors.Add(gameObject.AddComponent<NothingBehaviour>());
         behaviors.Add(gameObject.AddComponent<CreateUnitBehaviour>());
-    }
-
-    public void SetController(AIController aiController) { controller = aiController; }
-    public void Init(AIController AiController)
-    {
-        controller = AiController;
-        
-        currentSquad = controller.gameObject.AddComponent<Squad>();
+        behaviors.Add(gameObject.AddComponent<DelegateMissionBehaviour>());
+        behaviors.Add(gameObject.AddComponent<BuildFactoryBehaviour>());
     }
 
 
     public void UpdateTacticManager()
     {
+        UpdateSquadsUnits();
         timeSinceLastCheck += Time.deltaTime;
         if (timeSinceLastCheck >= behaviorCheckInterval)
         {
@@ -59,4 +57,27 @@ public class TacticManager : MonoBehaviour
             currentBehavior.UpdateBehavior();
     }
 
+    private void UpdateSquadsUnits()
+    {
+        if (CurrentStateManager.Instance.AIUnits.Count <= AddedUnitID)
+            return;
+
+        Squad squad = GetBestSquad();
+        squad.AddUnit(CurrentStateManager.Instance.AIUnits[AddedUnitID]);
+        CurrentStateManager.Instance.AIUnits[AddedUnitID].currentSquad = squad;
+        AddedUnitID++;
+    }
+
+    private Squad GetBestSquad()
+    {
+        Squad squadSelect = squads[0];
+        for (int i = 1; i < squads.Count; i++)
+        {
+            if (squadSelect.unitsCount > squads[i].unitsCount)
+            {
+                squadSelect = squads[i];
+            }
+        }
+        return squadSelect;
+    }
 }
