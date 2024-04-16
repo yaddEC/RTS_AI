@@ -103,7 +103,7 @@ public class DelegateMissionBehaviour : UtilityBehavior
         Vector3? finalPos = null;
         foreach(TargetBuilding building in CurrentStateManager.Instance.visiblePlayerTower)
         {
-            if (!controller.tacticManager.targetPos.Contains(building.transform.position))
+            if (!controller.tacticManager.targetPos.Contains(building.transform.position) || Random.Range(0, 2) == 1 ? true : false)
             {
                 InfluenceNode node = InfluenceMap.Instance.GetNode(building.transform.position) as InfluenceNode;
                 if (node.value < minInfluenceValue)
@@ -125,7 +125,7 @@ public class DelegateMissionBehaviour : UtilityBehavior
         Vector3? finalPos = null;
         foreach (Factory factory in CurrentStateManager.Instance.visiblePlayerFactory)
         {
-            if (!controller.tacticManager.targetPos.Contains(factory.transform.position))
+            if (!controller.tacticManager.targetPos.Contains(factory.transform.position) || Random.Range(0, 2) == 1 ? true : false)
             {
                 InfluenceNode node = InfluenceMap.Instance.GetNode(factory.transform.position) as InfluenceNode;
                 if (node.value < minInfluenceValue)
@@ -147,7 +147,7 @@ public class DelegateMissionBehaviour : UtilityBehavior
         Vector3? finalPos = null;
         foreach (Factory factory in CurrentStateManager.Instance.AIFactories)
         {
-            if (!controller.tacticManager.targetPos.Contains(factory.transform.position))
+            if (!controller.tacticManager.targetPos.Contains(factory.transform.position) || Random.Range(0, 2) == 1 ? true : false)
             {
                 if (factory.ThreatLevel() > maxInfluenceValue)
                 {
