@@ -4,8 +4,14 @@ using UnityEngine;
 
 public class CraftDelayConsideration : MonoBehaviour, IConsideration
 {
-    float timer = 30.0f;
+    float timer;
     public bool startTimer = false;
+    public float delayTime = 30.0f;
+
+    public void Start()
+    {
+        timer = delayTime;
+    }
     public float EvaluateRank()
     {
         return 1;
@@ -25,11 +31,13 @@ public class CraftDelayConsideration : MonoBehaviour, IConsideration
     // Update is called once per frame
     void Update()
     {
+        if (!startTimer)
+            return;
         timer -= Time.deltaTime;
         if (timer <= 0)
         {
             startTimer = false;
-            timer = 30.0f;
+            timer = delayTime;
         }
     }
 }
