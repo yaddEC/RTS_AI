@@ -5,8 +5,15 @@ using UnityEngine;
 public abstract class UtilityBehavior : MonoBehaviour
 {
     public List<IConsideration> Considerations { get; set; } = new List<IConsideration>();
-  
 
+    [SerializeField]
+    private float value;
+
+    [SerializeField]
+    private float DBproductMultiplier;
+
+    [SerializeField]
+    private float DBtotalBonus;
     public float GetRank()
     {
         float maxRank = float.MinValue;
@@ -27,8 +34,10 @@ public abstract class UtilityBehavior : MonoBehaviour
             totalBonus += consideration.EvaluateBonus();
             productMultiplier *= consideration.EvaluateMultiplier();
         }
-
-        return totalBonus * productMultiplier;
+        DBtotalBonus = totalBonus;
+        DBproductMultiplier = productMultiplier;
+        value = totalBonus * productMultiplier;
+        return value;
     }
 
     public virtual void Start()

@@ -21,8 +21,6 @@ public class Unit : BaseEntity
     public List<UtilityBehavior> behaviors;
     public UtilityBehavior currentBehavior;
 
-    public Squad squadReference;
-
     private float behaviorCheckInterval = 2.0f;
     private float timeSinceLastCheck = 0.0f;
 
@@ -89,6 +87,7 @@ public class Unit : BaseEntity
 
         NavMeshAgent = GetComponent<NavMeshAgent>();
         BulletSlot = transform.Find("BulletSlot");
+        behaviors = new List<UtilityBehavior>();
 
         // fill NavMeshAgent parameters
         NavMeshAgent.speed = GetUnitData.Speed;

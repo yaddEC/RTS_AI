@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Services.Analytics.Internal;
 using UnityEngine;
 using static UnityEditor.Experimental.GraphView.GraphView;
@@ -51,7 +52,7 @@ public class Squad : MonoBehaviour
         if (Units.Count <= pos.Count)
         {
             for (int i = 0; i < Units.Count; i++)
-                Units[i].SetTargetPos(pos[i]);
+                Units[i].squadFormationPos = pos[i];
         }
         targetPoint = null;
         timer -= Time.deltaTime;
@@ -124,6 +125,8 @@ public class Squad : MonoBehaviour
 
     public void SetTargetPos(Vector3 pos) { targetPoint = pos; }
     public void SetTargetPos(Vector3? pos) { targetPoint = pos; }
+
+    public Unit GetLastUnit() { return Units.Last(); }  
 
 
 }
