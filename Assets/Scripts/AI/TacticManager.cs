@@ -65,6 +65,7 @@ public class TacticManager : MonoBehaviour
 
         Squad squad = GetBestSquad();
         squad.AddUnit(CurrentStateManager.Instance.AIUnits[AddedUnitID]);
+        squads[squad.squadID].GetLastUnit().currentSquad = squads[squad.squadID];
         CurrentStateManager.Instance.AIUnits[AddedUnitID].currentSquad = squad;
         AddedUnitID++;
     }
