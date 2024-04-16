@@ -11,7 +11,7 @@ LUANDA Osvaldo Bento         ------ 		(o.luanda@student.isartdigital.com)
 
 ## FEATURES
 - Strategy
-<img src="ScreenShots/AI.png">
+
 The strategy section is the AI's brain, establishing the long-term objectives and general plans that the AI must follow. 
 It assesses the overall situation of the game, including the player's strengths and weaknesses, as well as the resources 
 and strategic positions available on the map. Based on this assessment, it may decide to adopt an aggressive posture,
@@ -27,6 +27,9 @@ to best apply the chosen strategy.
 - Control
 Control operates at the most granular level, managing the individual behavior of each unit in real time.
 It governs units' immediate reactions to combat situations, enemy movements and tactical orders received.
+
+<img src="ScreenShots/AI.png">
+
 
 - Camera Position
 The position of the camera on the terrain is indicated by the rectangle on the mini map.
