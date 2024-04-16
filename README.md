@@ -23,7 +23,7 @@ It assesses the overall situation of the game, including the player's strengths 
 as well as the resources and strategic positions available on the map. Based on this assessment,
 it may decide to adopt an aggressive posture,or seek to control key points on the terrain.
 
-# Tatics
+# Tactics
 The tactical side is responsible for translating overall strategy into concrete action.
 It takes short-term decisions on building construction, unit production and how forces
 are deployed in the field. This layer adapts dynamically to changes in the game situation
