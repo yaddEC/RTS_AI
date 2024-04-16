@@ -24,12 +24,19 @@ public class BuildFactoryBehaviour : UtilityBehavior
     // Update is called once per frame
     public override void  UpdateBehavior()
     {
+        if (delayConsideration.startTimer)
+        {
+            return;
+        }
         if (!building)
         {
             building = SelectTargetBuilding();
+            if (building == null)
+                return;
             controller.SelectedFactory = controller.GetFactoryList[Random.Range(0, controller.GetFactoryList.Count - 1)];
         }
-        Vector3 randomDir = Random.insideUnitSphere * Random.Range(5, 10);
+
+        Vector3 randomDir = Random.insideUnitSphere * Random.Range(10, 25);
         randomDir.y = 0;
         randomDir += building.transform.position;
         if (controller.RequestFactoryBuild(craftingHeavyFactory ? 1 : 0, randomDir))
@@ -45,7 +52,7 @@ public class BuildFactoryBehaviour : UtilityBehavior
         foreach (TargetBuilding building in CurrentStateManager.Instance.aiTower)
         {
             InfluenceNode node = InfluenceMap.Instance.GetNode(building.transform.position) as InfluenceNode;
-            if (node.value > building.GetInfluence && node.value < 10)
+            if (node.value >= building.GetInfluence && node.value < 10)
             {
                 return building;
             }

@@ -86,7 +86,7 @@ public class InfluenceMap : Graph
         Queue<InfluenceNode> frontier = new Queue<InfluenceNode>();
         frontier.Enqueue(node);
 
-        int currentRadius = 1;
+        int currentRadius = 0;
         int nodesLeftInLayer = 1;
         int nodesInNextLayer = 0;
 
