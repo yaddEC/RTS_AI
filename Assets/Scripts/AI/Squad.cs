@@ -19,8 +19,7 @@ public class Squad : MonoBehaviour
     private List<UtilityBehavior> behaviors;
     private UtilityBehavior currentBehavior;
     public ApproachType currentApproach;
-    [SerializeField]
-    private Vector3? targetPoint;
+    public Vector3? targetPoint;
 
     public float timer = 60.0f;
     public bool hasMission = false;

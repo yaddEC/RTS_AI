@@ -33,7 +33,7 @@ public sealed class AIController : UnitController
 
     protected override void Update()
     {
-        strategyManager.UpdateStrategy(this);
+       // strategyManager.UpdateStrategy(this);
         base.Update();
         tacticManager.UpdateTacticManager();
     }

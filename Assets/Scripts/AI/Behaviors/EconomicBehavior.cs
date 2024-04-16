@@ -4,8 +4,13 @@ using UnityEngine;
 
 public class EconomicBehavior : UtilityBehavior
 {
+    EconomicFallbackConsideration fallbackConsideration;
     public override void Start()
     {
+
+        fallbackConsideration = gameObject.AddComponent<EconomicFallbackConsideration>();
+
+        Considerations.Add(fallbackConsideration);
 
     }
 

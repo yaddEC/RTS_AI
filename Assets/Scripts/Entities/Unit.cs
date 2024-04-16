@@ -15,8 +15,8 @@ public class Unit : BaseEntity
     TargetBuilding CaptureTarget = null;
     public Squad currentSquad = null;
     public NavMeshAgent NavMeshAgent;
-    ApproachType individualApproach;
-
+    public ApproachType individualApproach;
+    public Vector3? squadFormationPos = null;
 
     public List<UtilityBehavior> behaviors;
     public UtilityBehavior currentBehavior;
@@ -105,11 +105,23 @@ public class Unit : BaseEntity
 
         if(Team==ETeam.Red)
         {
-            behaviors.Add(gameObject.AddComponent<CaptureTowerBehavior>());
+           /* if (isScout)
+            {
+                behaviors.Add(gameObject.AddComponent<CaptureTowerBehavior>());
+                behaviors.Add(gameObject.AddComponent<RepairBehavior>());
+                behaviors.Add(gameObject.AddComponent<ScoutBehavior>());
+            }
+            else
+            {
+                behaviors.Add(gameObject.AddComponent<AttackEnemyBuildingBehavior>());
+                behaviors.Add(gameObject.AddComponent<AttackNearestUnitBehavior>());
+                behaviors.Add(gameObject.AddComponent<HoldBehavior>());
+                behaviors.Add(gameObject.AddComponent<FollowTargetPositionBehavior>());
+            }
+            behaviors.Add(gameObject.AddComponent<RetreatBehavior>());*/
         }
 
-        if (isScout)
-            behaviors.Add(gameObject.AddComponent<ScoutBehavior>());
+
 
     }
     override protected void Update()

@@ -17,7 +17,7 @@ public class TargetBuilding : MonoBehaviour
     [SerializeField]
     int Radius = 3;
     [SerializeField]
-    float Influence = 1;
+    public float Influence = 1;
 
 
     Material NeutralMaterial = null;
@@ -44,6 +44,18 @@ public class TargetBuilding : MonoBehaviour
             }
             return _Visibility;
         }
+    }
+
+    public float ThreatLevel()
+    {
+
+        InfluenceNode node = InfluenceMap.Instance.GetNode(transform.position) as InfluenceNode;
+        if (node.value < Influence && node.team == GetTeam())
+            return Influence - (Influence - node.value);
+        else if (node.team != GetTeam())
+            return node.value;
+
+        return 0;
     }
 
     public int GetRadius { get { return Radius; } }
