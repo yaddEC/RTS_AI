@@ -9,7 +9,7 @@ LIN Laurain                  ------ 		(l.lin@student.isartdigital.com)
 LUANDA Osvaldo Bento         ------ 		(o.luanda@student.isartdigital.com)
 
 
-## FEATURES
+## <==========FEATURES==========>
 
 # Strategy
 
@@ -35,7 +35,8 @@ It governs units' immediate reactions to combat situations, enemy movements and 
 <img src="ScreenShots/AI.png">
 
 
-- Camera Position
+# RTS Camera
+
 The position of the camera on the terrain is indicated by the rectangle on the mini map.
 <img src="ScreenShots/CameraPosition.png">
 
