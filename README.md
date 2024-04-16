@@ -3,13 +3,13 @@ The objective of the project is to create an AI that comprises the movement,
 decision-making, and strategy layers for a real-time strategy game(RTS).
 It is written in Unity/C#.
 
-## AUTHORS
-DECHAUX Yann                 ------ 		(y.dechaux@student.isartdigital.com)
-LIN Laurain                  ------ 		(l.lin@student.isartdigital.com)
-LUANDA Osvaldo Bento         ------ 		(o.luanda@student.isartdigital.com)
+##         <====================AUTHORS====================>
+# DECHAUX Yann                 ------ 		(y.dechaux@student.isartdigital.com)
+# LIN Laurain                  ------ 		(l.lin@student.isartdigital.com)
+# LUANDA Osvaldo Bento         ------ 		(o.luanda@student.isartdigital.com)
 
 
-## <==========FEATURES==========>
+##        <====================FEATURES====================>
 
 # Strategy
 
@@ -42,7 +42,7 @@ The position of the camera on the terrain is indicated by the rectangle on the m
 
 
 
-## CONTROLS
+##        <====================CONTROLS====================>
 - Left Control : Ensure that the camera movement is locked or unlocked
 - Mouse Wheel : Zoom in/Zoom out.
 - Mouse Left button - Mouse Right button : To adjust the camera position on the terrain, click on the mini map.
@@ -52,6 +52,6 @@ The position of the camera on the terrain is indicated by the rectangle on the m
 In the main folder of the there is another folder,ScreenShots, that contains images of the project.
 
 
-## BIBLIOGRAPHIE
+##        <====================BIBLIOGRAPHIE====================>
 - https://github.com/yaddEC/SquadAi
 - https://course.ccs.neu.edu/cs5150f13/readings/dill_designpatterns.pdf
