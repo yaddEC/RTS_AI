@@ -142,7 +142,7 @@ public class CurrentStateManager : MonoBehaviour
         {
             case ETeam.Blue:
                 Instance.estimated_playerUnitTotalCount += 1;
-                Instance.estimated_playerLightUnitCount += 1;
+                Instance.estimated_playerHeavyUnitCount += 1;
                 break;
 
             case ETeam.Red:

@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class CreateUnitBehaviour : UtilityBehavior
 {
-    Factory currentFactory;
     [SerializeField]
     EntityType spawnType = EntityType.Light;
     AIController controller;
@@ -37,14 +36,9 @@ public class CreateUnitBehaviour : UtilityBehavior
 
         ChooseUnit();
 
-
-        if (currentFactory == null) 
-            SetFactory();
+        SetFactory();
         
-        if(currentFactory)
-        {
-            SpawnUnit();
-        }
+        SpawnUnit();
     }
 
     void SetFactory()
@@ -53,7 +47,7 @@ public class CreateUnitBehaviour : UtilityBehavior
         {
             if (spawnType == factory.GetFactoryData.EntityType && factory.GetBuildingQueue.Count < factory.MaxBuildingQueueSize)
             {
-                currentFactory = factory;
+                controller.SelectFactory(factory);
                 break;
             }
         }
@@ -76,29 +70,28 @@ public class CreateUnitBehaviour : UtilityBehavior
         else if (spawnType == EntityType.Light)
         {
             if (validePoint >= 3)
-                unitID = Random.Range(0, 2);
+                unitID = Random.Range(0, 3);
             else
-                unitID = Random.Range(0, validePoint - 1);
+                unitID = Random.Range(0, validePoint);
             delayConsideration.delayTime = 3.0f;
         }
         else if (spawnType == EntityType.Heavy)
         {
             if (validePoint >= 5)
             {
-                unitID = Random.Range(3, 5);
+                unitID = Random.Range(0, 3);
                 delayConsideration.delayTime = 15.0f;
             }
             else
             {
-                unitID = 3;
+                unitID = 2;
                 delayConsideration.delayTime = 5.0f;
             }
         }
-        if (currentFactory.RequestUnitBuild(unitID))
+        if (controller.SelectedFactory.RequestUnitBuild(unitID))
         {
             delayConsideration.startTimer = true;
             spawnType = EntityType.None;
-            currentFactory = null;
         }
     }
 
