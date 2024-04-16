@@ -148,7 +148,10 @@ public sealed class Factory : BaseEntity
             fx.transform.parent = null;
         }
 
-        GameServices.GetGameState().DecreaseTeamScore(Team);
+        if(Team==ETeam.Red)
+            CurrentStateManager.Instance.aiFactory.Remove(this);
+
+       GameServices.GetGameState().DecreaseTeamScore(Team);
         Destroy(gameObject);
     }
 

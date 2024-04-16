@@ -4,14 +4,14 @@ using UnityEngine.AI;
 public class FollowTargetPositionBehavior : UtilityBehavior
 {
     private Unit unit;
-    private NavMeshAgent navMeshAgent;
     private IsFarToSquadTargetPositionConsideration isFarToSquadTargetPosition;
+
+    public Vector3 Position;
 
     public override void Start()
     {
         base.Start();
         unit = GetComponent<Unit>();
-        navMeshAgent = GetComponent<NavMeshAgent>();
 
         isFarToSquadTargetPosition = gameObject.AddComponent<IsFarToSquadTargetPositionConsideration>();
         isFarToSquadTargetPosition.unit = unit;
@@ -23,7 +23,7 @@ public class FollowTargetPositionBehavior : UtilityBehavior
     {
         if (unit.currentSquad != null && unit.squadFormationPos.HasValue)
         {
-            navMeshAgent.SetDestination(unit.squadFormationPos.Value);
+            unit.SetTargetPos(unit.squadFormationPos.Value);
         }
     }
 }

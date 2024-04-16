@@ -34,6 +34,13 @@ public class Squad : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (hasMission)
+        {
+            timer -= Time.deltaTime;
+            if (timer <= 0)
+                hasMission = false;
+            return;
+        }
         if (Units.Count <= 0)
             return;
 
@@ -55,9 +62,7 @@ public class Squad : MonoBehaviour
                 Units[i].squadFormationPos = pos[i];
         }
         targetPoint = null;
-        timer -= Time.deltaTime;
-        if (timer <= 0)
-            hasMission = false;
+
     }
 
 

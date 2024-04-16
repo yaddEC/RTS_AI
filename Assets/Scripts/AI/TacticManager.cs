@@ -37,7 +37,6 @@ public class TacticManager : MonoBehaviour
         }
         behaviors = new List<UtilityBehavior>();
         currentBehavior = null;
-        behaviors.Add(gameObject.AddComponent<NothingBehaviour>());
         behaviors.Add(gameObject.AddComponent<CreateUnitBehaviour>());
         behaviors.Add(gameObject.AddComponent<DelegateMissionBehaviour>());
         behaviors.Add(gameObject.AddComponent<BuildFactoryBehaviour>());

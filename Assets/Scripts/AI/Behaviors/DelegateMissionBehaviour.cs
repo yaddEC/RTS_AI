@@ -10,8 +10,8 @@ public class DelegateMissionBehaviour : UtilityBehavior
     public override void Start()
     {
         base.Start();
-        squads = new List<Squad>();
         controller = GameServices.GetControllerByTeam(ETeam.Red) as AIController;
+        squads = controller.tacticManager.squads;
         delegateMission = gameObject.AddComponent<DelegateMissionConsideration>();
         Considerations.Add(delegateMission);
     }

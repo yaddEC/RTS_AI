@@ -41,7 +41,7 @@ public class AttackNearestUnitBehavior : UtilityBehavior
 
         foreach (var enemy in CurrentStateManager.Instance.PlayerUnits) 
         {
-            if (enemy.GetTeam() != unit.GetTeam())
+            if (enemy.GetTeam() != unit.GetTeam() && unit != null)
             {
                 float distance = Vector3.Distance(unit.transform.position, enemy.transform.position);
                 if (distance < minDistance && distance <= unit.GetUnitData.AttackDistanceMax)

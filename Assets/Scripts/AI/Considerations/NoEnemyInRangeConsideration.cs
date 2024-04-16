@@ -20,7 +20,7 @@ public class NoEnemyInRangeConsideration : MonoBehaviour, IConsideration
         
         foreach (var enemy in CurrentStateManager.Instance.PlayerUnits)
         {
-            if (enemy.GetTeam() != unit.GetTeam())
+            if (enemy.GetTeam() != unit.GetTeam() && enemy != null)
             {
                 float distance = Vector3.Distance(unit.transform.position, enemy.transform.position);
                 if (distance <= checkRadius)

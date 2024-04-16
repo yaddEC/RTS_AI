@@ -82,7 +82,6 @@ public class InfluenceMap : Graph
         List<InfluenceNode> visited = new List<InfluenceNode>();
         InfluenceNode node = GetNode(entityPos) as InfluenceNode;
 
-        // BFS for assigning influence
         Queue<InfluenceNode> frontier = new Queue<InfluenceNode>();
         frontier.Enqueue(node);
 

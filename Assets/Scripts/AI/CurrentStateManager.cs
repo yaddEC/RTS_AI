@@ -44,9 +44,9 @@ public class CurrentStateManager : MonoBehaviour
     public List<Factory> visiblePlayerFactory;
     public List<TargetBuilding> visiblePlayerTower;
 
-  
-    List<Unit> aiUnit;
-    List<Factory> aiFactory;
+
+    public List<Unit> aiUnit;
+    public List<Factory> aiFactory;
     public List<TargetBuilding> aiTower;
 
 

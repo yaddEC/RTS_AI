@@ -3,11 +3,11 @@ using UnityEngine;
 public class IsFarToSquadTargetPositionConsideration : MonoBehaviour, IConsideration
 {
     public Unit unit;
-
+    public float value;
 
     public float EvaluateRank()
     {
-        return 1; 
+        return 2; 
     }
 
     public float EvaluateBonus()
@@ -20,7 +20,8 @@ public class IsFarToSquadTargetPositionConsideration : MonoBehaviour, IConsidera
         if (unit.currentSquad != null && unit.squadFormationPos.HasValue)
         {
             float distanceToTarget = Vector3.Distance(unit.transform.position, unit.squadFormationPos.Value);
-            return distanceToTarget > 2 ? 1 : 0;  
+            value = distanceToTarget > 10 ? 1 : 0;
+            return distanceToTarget > 10 ? 1 : 0;  
         }
         return 0;
     }
