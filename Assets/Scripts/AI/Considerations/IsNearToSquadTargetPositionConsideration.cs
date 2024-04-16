@@ -16,10 +16,10 @@ public class IsNearToSquadTargetPositionConsideration : MonoBehaviour, IConsider
 
     public float EvaluateMultiplier()
     {
-        if (unit.currentSquad != null && unit.currentSquad.targetPoint.Value != null)
+        if (unit.currentSquad != null && unit.squadFormationPos != null)
         {
-            float distanceToTarget = Vector3.Distance(unit.transform.position, unit.currentSquad.targetPoint.Value);
-            return distanceToTarget < unit.GetUnitData.AttackDistanceMax ? 1 : 0;
+            float distanceToTarget = Vector3.Distance(unit.transform.position, unit.squadFormationPos.Value);
+            return distanceToTarget < 2 ? 1 : 0;
         }
         return 0;
     }

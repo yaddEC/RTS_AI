@@ -46,9 +46,10 @@ public class TowerDistanceConsideration :MonoBehaviour, IConsideration
         float minDistance = float.MaxValue;
         TargetBuilding nearestTower = null;
 
-        foreach (var tower in CurrentStateManager.Instance.visiblePlayerTower)
+        foreach (TargetBuilding tower in CurrentStateManager.Instance.visiblePlayerTower)
         {
-            if (tower.GetTeam() != unit.GetTeam())
+            InfluenceNode node = InfluenceMap.Instance.GetNode(tower.transform.position) as InfluenceNode;
+            if (tower.GetTeam() != unit.GetTeam() && node.value<= tower.Influence)
             {
                 float distance = Vector3.Distance(transform.position, tower.transform.position);
                 if (distance < minDistance)
@@ -59,9 +60,10 @@ public class TowerDistanceConsideration :MonoBehaviour, IConsideration
             }
         }
 
-        foreach (var tower in CurrentStateManager.Instance.AvailableTowers)
+        foreach (TargetBuilding tower in CurrentStateManager.Instance.AvailableTowers)
         {
-            if (tower.GetTeam() != unit.GetTeam())
+            InfluenceNode node = InfluenceMap.Instance.GetNode(tower.transform.position) as InfluenceNode;
+            if (tower.GetTeam() != unit.GetTeam() && node.value <= tower.Influence) 
             {
                 float distance = Vector3.Distance(transform.position, tower.transform.position);
                 if (distance < minDistance)

@@ -49,7 +49,7 @@ public class CurrentStateManager : MonoBehaviour
     List<Unit> aiUnit;
     List<Factory> aiFactory;
     [SerializeField]
-    List<TargetBuilding> aiTower;
+    public List<TargetBuilding> aiTower;
 
 
     public int ScoutingNeeds = 0;

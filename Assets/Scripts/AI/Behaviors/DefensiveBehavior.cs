@@ -4,9 +4,15 @@ using UnityEngine;
 
 public class DefensiveBehavior : UtilityBehavior
 {
+    IsEarlyGameConsideration isEarlyGameConsideration ;
+    IsThreatenedConsideration isThreatenedConsideration ;
     public override void Start()
     {
+        isEarlyGameConsideration = gameObject.AddComponent<IsEarlyGameConsideration>();
+        isThreatenedConsideration = gameObject.AddComponent<IsThreatenedConsideration>();
 
+        Considerations.Add(isEarlyGameConsideration);
+        Considerations.Add(isThreatenedConsideration);
     }
 
     public override void Reset()
@@ -17,7 +23,7 @@ public class DefensiveBehavior : UtilityBehavior
     public override void UpdateBehavior()
     {
 
-        if (strategyManager.StrategyState != StrategyBehavior.EDefensive)
+        if (strategyManager.StrategyState == StrategyBehavior.EDefensive)
             return;
         strategyManager.StrategyState = StrategyBehavior.EDefensive;
     }

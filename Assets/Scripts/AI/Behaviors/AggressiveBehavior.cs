@@ -4,10 +4,16 @@ using UnityEngine;
 
 public class AggressiveBehavior : UtilityBehavior
 {
+    IsEarlyGameConsideration isEarlyGameConsideration;
+    DPSConsideration dpsConsideration;
 
     public override void Start()
     {
+        isEarlyGameConsideration = gameObject.AddComponent<IsEarlyGameConsideration>();
+        dpsConsideration = gameObject.AddComponent<DPSConsideration>();
 
+        Considerations.Add(isEarlyGameConsideration);
+        Considerations.Add(dpsConsideration);
 
     }
 

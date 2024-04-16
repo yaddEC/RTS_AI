@@ -162,9 +162,9 @@ public sealed class Factory : BaseEntity
 
         InfluenceNode node = InfluenceMap.Instance.GetNode(transform.position) as InfluenceNode;
         if (node.value < FactoryData.Influence && node.team == Team)
-            return node.value ;
+            return FactoryData.Influence - (FactoryData.Influence - node.value);
         else if (node.team!= Team) 
-            return node.value + 1;
+            return node.value ;
         
         return 0;
     }
