@@ -16,6 +16,7 @@ public class TacticManager : MonoBehaviour
     public List<Squad> squads;
 
     List<UtilityBehavior> behaviors;
+    [SerializeField]
     UtilityBehavior currentBehavior;
 
     public List<Vector3?> targetPos;

@@ -6,6 +6,7 @@ public class AggressiveBehavior : UtilityBehavior
 {
     IsEarlyGameConsideration isEarlyGameConsideration;
     DPSConsideration dpsConsideration;
+    StrategyManager strategyManager;
 
     public override void Start()
     {
@@ -14,6 +15,8 @@ public class AggressiveBehavior : UtilityBehavior
 
         Considerations.Add(isEarlyGameConsideration);
         Considerations.Add(dpsConsideration);
+
+        strategyManager = GetComponent<StrategyManager>();
 
     }
 
@@ -24,7 +27,7 @@ public class AggressiveBehavior : UtilityBehavior
 
     public override void UpdateBehavior()
     {
-        if (strategyManager.StrategyState != StrategyBehavior.EAgressive)
+        if (strategyManager.StrategyState == StrategyBehavior.EAgressive)
             return;
         strategyManager.StrategyState = StrategyBehavior.EAgressive;
     }

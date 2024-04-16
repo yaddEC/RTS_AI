@@ -4,21 +4,22 @@ using UnityEngine;
 
 public class CheckEnemiesFactoriesConsideration : MonoBehaviour, IConsideration
 {
-    public bool CraftingFactory = false;
+
     public float EvaluateRank()
     {
-        return 1;
+        return 3;
     }
 
     public float EvaluateBonus()
     {
-        return 1;
+
+       return 1;
     }
 
     public float EvaluateMultiplier()
     {
         if (CurrentStateManager.Instance.visiblePlayerFactory.Count > CurrentStateManager.Instance.AIFactories.Count)
-            return CraftingFactory ? 1 : 0;
-        return CraftingFactory ? 0 : 1;
+            return 1;
+        return  0;
     }
 }

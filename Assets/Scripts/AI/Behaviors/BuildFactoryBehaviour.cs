@@ -16,14 +16,13 @@ public class BuildFactoryBehaviour : UtilityBehavior
         base.Start();
         controller = GameServices.GetControllerByTeam(ETeam.Red) as AIController;
         checkEnemiesFactoriesConsideration = gameObject.AddComponent<CheckEnemiesFactoriesConsideration>();
-        checkEnemiesFactoriesConsideration.CraftingFactory = true;
         delayConsideration = gameObject.AddComponent<CraftDelayConsideration>();
         Considerations.Add(delayConsideration);
         Considerations.Add(checkEnemiesFactoriesConsideration);
     }
 
     // Update is called once per frame
-    public void UpdateBehaviour()
+    public override void  UpdateBehavior()
     {
         if (!building)
         {
@@ -35,7 +34,7 @@ public class BuildFactoryBehaviour : UtilityBehavior
         randomDir += building.transform.position;
         if (controller.RequestFactoryBuild(craftingHeavyFactory ? 1 : 0, randomDir))
         {
-            delayConsideration.timer = 30.0f;
+            delayConsideration.startTimer = true;
             craftingHeavyFactory = !craftingHeavyFactory;
             building = null;
         }

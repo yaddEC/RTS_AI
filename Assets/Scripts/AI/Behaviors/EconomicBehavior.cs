@@ -5,12 +5,15 @@ using UnityEngine;
 public class EconomicBehavior : UtilityBehavior
 {
     EconomicFallbackConsideration fallbackConsideration;
+    StrategyManager strategyManager;
     public override void Start()
     {
 
         fallbackConsideration = gameObject.AddComponent<EconomicFallbackConsideration>();
 
         Considerations.Add(fallbackConsideration);
+
+        strategyManager = GetComponent<StrategyManager>();
 
     }
 
@@ -22,7 +25,7 @@ public class EconomicBehavior : UtilityBehavior
     public override void UpdateBehavior()
     {
 
-        if (strategyManager.StrategyState != StrategyBehavior.EEconomic)
+        if (strategyManager.StrategyState == StrategyBehavior.EEconomic)
             return;
         strategyManager.StrategyState = StrategyBehavior.EEconomic;
     }

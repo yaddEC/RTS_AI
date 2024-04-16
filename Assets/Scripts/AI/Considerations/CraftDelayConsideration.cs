@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class CraftDelayConsideration : MonoBehaviour, IConsideration
 {
-    public float timer = 0;
+    float timer = 30.0f;
+    public bool startTimer = false;
     public float EvaluateRank()
     {
         return 1;
@@ -17,7 +18,7 @@ public class CraftDelayConsideration : MonoBehaviour, IConsideration
 
     public float EvaluateMultiplier()
     {
-        if (timer <= 0)
+        if (startTimer)
             return 0;
         return 1;
     }
@@ -25,5 +26,10 @@ public class CraftDelayConsideration : MonoBehaviour, IConsideration
     void Update()
     {
         timer -= Time.deltaTime;
+        if (timer <= 0)
+        {
+            startTimer = false;
+            timer = 30.0f;
+        }
     }
 }

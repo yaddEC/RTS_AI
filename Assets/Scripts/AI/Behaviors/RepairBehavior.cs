@@ -21,30 +21,12 @@ public class RepairBehavior : UtilityBehavior
 
     public override void UpdateBehavior()
     {
-        BaseEntity mostDamagedFactory = FindMostDamagedFactory();
+        BaseEntity mostDamagedFactory = healthFactoriesConsideration.factory;
         if (mostDamagedFactory != null && unit.CanRepair(mostDamagedFactory))
             unit.StartRepairing(mostDamagedFactory);
         else
             unit.SetTargetPos(mostDamagedFactory.transform.position);
     }
 
-    private BaseEntity FindMostDamagedFactory()
-    {
-        float lowestHealthPercentage = float.MaxValue;
-        BaseEntity mostDamagedFactory = null;
 
-        foreach (var factory in CurrentStateManager.Instance.AIFactories)
-        {
-            if (factory.GetTeam() == unit.GetTeam())
-            {
-                float currentHealthPercentage = (float)factory.HP / factory.GetFactoryData.MaxHP;
-                if (currentHealthPercentage < lowestHealthPercentage && currentHealthPercentage < 1.0f) 
-                {
-                    lowestHealthPercentage = currentHealthPercentage;
-                    mostDamagedFactory = factory;
-                }
-            }
-        }
-        return mostDamagedFactory;
-    }
 }

@@ -17,7 +17,7 @@ public class DelegateMissionBehaviour : UtilityBehavior
     }
 
 
-    public void UpdateBehaviour()
+    public override void UpdateBehavior()
     {
         if (squads.Count <= 0)
             return;

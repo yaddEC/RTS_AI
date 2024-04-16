@@ -6,6 +6,7 @@ public class DefensiveBehavior : UtilityBehavior
 {
     IsEarlyGameConsideration isEarlyGameConsideration ;
     IsThreatenedConsideration isThreatenedConsideration ;
+    StrategyManager strategyManager;
     public override void Start()
     {
         isEarlyGameConsideration = gameObject.AddComponent<IsEarlyGameConsideration>();
@@ -13,6 +14,8 @@ public class DefensiveBehavior : UtilityBehavior
 
         Considerations.Add(isEarlyGameConsideration);
         Considerations.Add(isThreatenedConsideration);
+
+        strategyManager = GetComponent<StrategyManager>();
     }
 
     public override void Reset()

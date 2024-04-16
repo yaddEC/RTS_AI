@@ -5,7 +5,7 @@ using System.Linq;
 public class HealthFactoriesConsideration : MonoBehaviour, IConsideration
 {
     public Unit unit;
-
+    public Factory factory; 
     public float EvaluateRank()
     {
         return 1;  
@@ -13,16 +13,36 @@ public class HealthFactoriesConsideration : MonoBehaviour, IConsideration
 
     public float EvaluateBonus()
     {
-        
-        var factories = CurrentStateManager.Instance.AIFactories.Where(f => f.HP < f.GetFactoryData.MaxHP).ToList();
+         factory = FindMostDamagedFactory() as Factory;
 
+        if (factory == null)
+            return 0;
 
-        float lowestHealthPercentage = factories.Min(f => (float)f.HP / f.GetFactoryData.MaxHP);
-        return Mathf.Exp(-5 * (1 - lowestHealthPercentage)); 
+        return Mathf.Exp(-5 * (1 - factory.HP / factory.GetFactoryData.MaxHP)); 
     }
 
     public float EvaluateMultiplier()
     {
         return EvaluateBonus() > 0 ? 1 : 0;  
+    }
+
+    private BaseEntity FindMostDamagedFactory()
+    {
+        float lowestHealthPercentage = float.MaxValue;
+        BaseEntity mostDamagedFactory = null;
+
+        foreach (var factory in CurrentStateManager.Instance.AIFactories)
+        {
+            if (factory.GetTeam() == unit.GetTeam())
+            {
+                float currentHealthPercentage = (float)factory.HP / factory.GetFactoryData.MaxHP;
+                if (currentHealthPercentage < lowestHealthPercentage && currentHealthPercentage < 1.0f)
+                {
+                    lowestHealthPercentage = currentHealthPercentage;
+                    mostDamagedFactory = factory;
+                }
+            }
+        }
+        return mostDamagedFactory;
     }
 }

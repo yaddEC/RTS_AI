@@ -16,7 +16,7 @@ public class IsCautiousConsideration :MonoBehaviour, IConsideration
 
     public float EvaluateBonus()
     {
-        bool isCautious = unit.isScout || unit.individualApproach == ApproachType.KITE;
+        bool isCautious = unit.isScout ;
         return isCautious ? 1 : 0;
     }
 

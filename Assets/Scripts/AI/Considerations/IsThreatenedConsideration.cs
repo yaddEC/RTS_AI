@@ -20,4 +20,5 @@ public class IsThreatenedConsideration : MonoBehaviour, IConsideration
     {
         return EvaluateBonus() > 0 ? 1 : 0; 
     }
+
 }

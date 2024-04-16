@@ -27,6 +27,6 @@ public class DPSConsideration : MonoBehaviour, IConsideration
 
     public float EvaluateMultiplier()
     {
-        return 1;
+        return EvaluateBonus();
     }
 }

@@ -38,28 +38,18 @@ public class StrategyManager : MonoBehaviour
 
     }
 
-   void Start()
+    private void Awake()
+    {
+        _behaviors = new List<UtilityBehavior>();
+    }
+
+    void Start()
    {
-        //_unit = GetComponent<Unit>();
-        //switch(StrategyState)
-        //{
-        //    case StrategyBehavior.EAgressive:
-        //    {
-        //        _behaviors.Add(gameObject.AddComponent<AggressiveStrategyBehavior>());
-        //    }
-        //    break;
-        //    case StrategyBehavior.EDefensive:
-        //    {
-        //        _behaviors.Add(gameObject.AddComponent<DefensiveStrategyBehavior>());
-        //    }
-        //    break;
-        //    case StrategyBehavior.EEconomic:
-        //    default:
-        //    {
-        //        _behaviors.Add(gameObject.AddComponent<EconomicStrategyBehavior>());
-        //    }
-        //    break;
-        //}
+        _unit = GetComponent<Unit>();
+        _behaviors.Add(gameObject.AddComponent<AggressiveBehavior>());
+        _behaviors.Add(gameObject.AddComponent<DefensiveBehavior>());
+        _behaviors.Add(gameObject.AddComponent<EconomicBehavior>());
+
 
     }
 
@@ -96,21 +86,21 @@ public class StrategyManager : MonoBehaviour
     {
         ScoutManager(controller);
 
-        //CoolDown -= Time.deltaTime;
-        //if(CoolDown <= 0.0f)
-        //{
-        //    UtilityBehavior bestBehaviour = UtilityBehavior.GetBestBehavior(_behaviors);
+        CoolDown -= Time.deltaTime;
+        if(CoolDown <= 0.0f)
+        {
+          UtilityBehavior bestBehaviour = UtilityBehavior.GetBestBehavior(_behaviors);
 
-        //    if (_currentBehavior != bestBehaviour)
-        //    {
-        //        _currentBehavior = bestBehaviour;
+              if (_currentBehavior != bestBehaviour)
+              {
+                  _currentBehavior = bestBehaviour;
 
-        //        _currentBehavior.Reset();
-        //    }
+                  _currentBehavior.Reset();
+               }
 
-        //    CoolDown = 3.0f;
-        //}
-        //_currentBehavior.UpdateBehavior();
+               CoolDown = 3.0f;
+        }
+            _currentBehavior.UpdateBehavior();
     }
 
 
