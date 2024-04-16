@@ -3,6 +3,7 @@ using UnityEngine;
 public class IsEnemyNearConsideration : MonoBehaviour, IConsideration
 {
     public Unit unit;
+    public float value;
 
     public Unit ClosestEnemy { get; private set; } 
 
@@ -18,27 +19,28 @@ public class IsEnemyNearConsideration : MonoBehaviour, IConsideration
 
     public float EvaluateBonus()
     {
-        ClosestEnemy = null;
-        float closestDistanceSquared = float.MaxValue;
-
-        foreach (var enemy in CurrentStateManager.Instance.PlayerUnits)
-        {
-            if (enemy.GetTeam() != unit.GetTeam())
-            {
-                float distanceSquared = (enemy.transform.position - unit.transform.position).sqrMagnitude;
-                if (distanceSquared < unit.GetUnitData.AttackDistanceMax * unit.GetUnitData.AttackDistanceMax && distanceSquared < closestDistanceSquared)
-                {
-                    ClosestEnemy = enemy;
-                    closestDistanceSquared = distanceSquared;
-                }
-            }
-        }
-
-        return ClosestEnemy != null ? 1 : 0;
+        return 1;
+        
     }
 
     public float EvaluateMultiplier()
     {
-        return EvaluateBonus(); // Multiplier is 0 if no enemy is near
+        ClosestEnemy = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (var enemy in CurrentStateManager.Instance.visiblePlayerUnit)
+        {
+            if (enemy.GetTeam() != unit.GetTeam())
+            {
+                float distance = (enemy.transform.position - unit.transform.position).magnitude;
+                if (distance < closestDistance && distance < enemy.GetUnitData.AttackDistanceMax * 3)
+                {
+                    ClosestEnemy = enemy;
+                    closestDistance = distance;
+                }
+            }
+        }
+        value = ClosestEnemy != null ? 1 : 0;
+        return value;
     }
 }

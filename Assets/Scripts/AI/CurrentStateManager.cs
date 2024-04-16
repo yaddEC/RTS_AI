@@ -39,8 +39,8 @@ public class CurrentStateManager : MonoBehaviour
     [SerializeField]
     int controlPoints;
 
-    
-    List<Unit> visiblePlayerUnit;
+
+    public List<Unit> visiblePlayerUnit;
     public List<Factory> visiblePlayerFactory;
     public List<TargetBuilding> visiblePlayerTower;
 
@@ -176,16 +176,23 @@ public class CurrentStateManager : MonoBehaviour
 
             if (FOWSystem.IsVisible(1 << (int)ETeam.Red, unit.Visibility.Position))
             {
+               
                 if (!unit.IsDiscovered)
                 {
-                    visiblePlayerUnit.Add(unit);
                     unit.OnDiscoveredEvent?.Invoke();
                 }
+
+                if(!visiblePlayerUnit.Contains(unit))
+                    visiblePlayerUnit.Add(unit);
+
+           
+
             }
-            else
+            else 
             {
                 visiblePlayerUnit.Remove(unit);
             }
+            
         }
         foreach (Unit unit in GameServices.GetControllerByTeam(ETeam.Red).UnitList)
         {
@@ -194,14 +201,13 @@ public class CurrentStateManager : MonoBehaviour
             {
                 if (!unit.IsDiscovered)
                 {
-                    aiUnit.Add(unit);
                     unit.OnDiscoveredEvent?.Invoke();
                 }
+                if (!aiUnit.Contains(unit))
+                    aiUnit.Add(unit);
+
             }
-            else
-            {
-                aiUnit.Remove(unit);
-            }
+
         }      
     }
 
